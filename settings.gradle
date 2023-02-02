@@ -1,0 +1,35 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+        maven { url "https://oss.jfrog.org/libs-snapshot" }
+        maven { url "https://plugins.gradle.org/m2/" }
+        maven { url "https://jitpack.io" }
+/*        //hms
+        maven {url 'http://developer.huawei.com/repo/'}
+        //fcm
+        maven { url "https://maven.google.com" }*/
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+        maven { url "https://oss.jfrog.org/libs-snapshot" }
+        maven { url "https://plugins.gradle.org/m2/" }
+        maven { url "https://jitpack.io" }
+/*        //hms
+        maven {url 'http://developer.huawei.com/repo/'}
+        //fcm
+        maven { url "https://maven.google.com" }*/
+    }
+}
+rootProject.name = "Mood-Box"
+include ':app'
+include ':models'
+include ':progressmanager'
+include ':flowlayout-lib'
