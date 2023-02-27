@@ -8,6 +8,7 @@ import android.view.MenuItem;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.viewpager.widget.ViewPager;
 
 import com.ToxicBakery.viewpager.transforms.DrawerTransformer;
 import com.tomuli.R;
@@ -37,7 +38,7 @@ public class RankActivity extends BaseActivity<ActivityMultiViewPagerBinding> im
         baseBind.toolbarTitle.setText("排行榜");
         dataType = getIntent().getStringExtra("dataType");
         queryDate = getIntent().getStringExtra("date");
-        baseBind.viewPager.setPageTransformer(true, new DrawerTransformer());
+        baseBind.viewPager.setPageTransformer(true, (ViewPager.PageTransformer) new DrawerTransformer());
 
         final String[] CHINESE_TITLES = new String[]{
                 mContext.getString(R.string.daily_rank),

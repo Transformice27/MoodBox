@@ -17,18 +17,6 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-
-        ndk {
-            //选择要添加的对应 cpu 类型的 .so 库。
-            abiFilters 'armeabi', 'armeabi-v7a', 'arm64-v8a'
-            // 还可以添加 'x86', 'x86_64', 'mips', 'mips64'
-        }
-
-        manifestPlaceholders = [
-                JPUSH_PKGNAME : applicationId,
-                JPUSH_APPKEY : "com.tomuli.jiguang", //JPush 上注册的包名对应的 Appkey.
-                JPUSH_CHANNEL : "developer-default", //暂时填写默认值即可.
-        ]
     }
 
     buildTypes {
@@ -63,7 +51,6 @@ dependencies {
 
     implementation 'com.jaredrummler:colorpicker:1.1.0'
 
-    implementation 'com.squareup.okhttp3:okhttp:3.8.1'
     implementation 'com.google.code.gson:gson:2.8.5'
     implementation 'androidx.recyclerview:recyclerview:1.2.1'
     //普通版本依赖
@@ -97,6 +84,7 @@ dependencies {
     api 'com.squareup.retrofit2:retrofit:2.9.0'
     api 'com.squareup.retrofit2:converter-gson:2.9.0'
     api 'com.squareup.retrofit2:adapter-rxjava2:2.9.0'
+    api "com.squareup.retrofit2:converter-scalars:2.9.0"
 
     api 'io.reactivex.rxjava2:rxjava:2.2.21'
     api 'io.reactivex.rxjava2:rxandroid:2.1.1'
@@ -180,16 +168,13 @@ dependencies {
     implementation 'org.honorato.multistatetogglebutton:multistatetogglebutton:0.2.2'
     implementation "io.noties.markwon:core:4.6.2"
 
-//    compileOnly "org.projectlombok:lombok:1.16.18"
-    implementation 'org.glassfish:javax.annotation:10.0-b28'
+    // 会话列表功能组件
+    implementation "com.netease.yunxin.kit.conversation:conversationkit-ui:9.3.0"
+    // 聊天功能组件
+    implementation "com.netease.yunxin.kit.chat:chatkit-ui:9.3.0"
 
-    // jiguang aurora-imui
-    implementation 'cn.jiguang.imui:chatinput:0.10.0'
-    implementation 'cn.jiguang.imui:messagelist:0.8.0'
-
-    // jiguang sdk
-    implementation 'cn.jiguang.sdk:jmessage:2.9.2'
-    implementation 'cn.jiguang.sdk:jbasic:3.1.0'
+    // 图片选择库
+    implementation 'com.ypx.yimagepicker:androidx:3.1.4'
 
     implementation project(path: ':models')
     implementation project(path: ':progressmanager')

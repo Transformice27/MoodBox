@@ -41,7 +41,7 @@ public class ImageDetailActivity extends BaseActivity<ActivityImageDetailBinding
     @Override
     protected void initView() {
         String dataType = getIntent().getStringExtra("dataType");
-        baseBind.viewPager.setPageTransformer(true, PageTransformerHelper.getCurrentTransformer());
+        baseBind.viewPager.setPageTransformer(true, (ViewPager.PageTransformer) PageTransformerHelper.getCurrentTransformer());
         if ("二级详情".equals(dataType)) {
             currentSize = findViewById(R.id.current_size);
             currentPage = findViewById(R.id.current_page);

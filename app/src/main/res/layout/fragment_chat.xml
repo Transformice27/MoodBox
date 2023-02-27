@@ -5,11 +5,19 @@
     <data>
 
     </data>
-
     <LinearLayout
         android:layout_width="match_parent"
         android:orientation="vertical"
         android:layout_height="match_parent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:background="?attr/colorPrimary"
+            android:id="@+id/head"
+            android:layout_height="1dp">
+
+        </ImageView>
+
 
         <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:layout_width="match_parent"
@@ -19,6 +27,7 @@
                 android:layout_width="match_parent"
                 android:background="?attr/colorPrimary"
                 android:layout_height="wrap_content">
+
 
                 <androidx.appcompat.widget.Toolbar
                     android:id="@+id/toolbar"
@@ -41,36 +50,23 @@
 
             </com.google.android.material.appbar.AppBarLayout>
 
-            <cn.jiguang.imui.messages.MessageList
-                android:id="@+id/msg_list"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                app:avatarHeight="50dp"
-                app:avatarWidth="50dp"
-                app:bubbleMaxWidth="0.70"
-                app:dateTextSize="14sp"
-                app:receiveBubblePaddingLeft="20dp"
-                app:receiveBubblePaddingRight="10dp"
-                app:receiveTextColor="#ffffff"
-                app:receiveTextSize="18sp"
-                app:sendBubblePaddingLeft="10dp"
-                app:sendBubblePaddingRight="20dp"
-                app:sendTextColor="#7587A8"
-                app:sendTextSize="18sp" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/conversation_network_error_tv"
+                    android:layout_height="20dp"
+                    android:layout_width="match_parent"/>
+
+<!--            会话列表View，里面封装了RecyclerView-->
+                <com.netease.yunxin.kit.conversationkit.ui.view.ConversationView
+                    android:id="@+id/conversation_view"
+                    android:layout_height="match_parent"
+                    android:layout_width="match_parent"/>
+            </LinearLayout>
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
     </LinearLayout>
-    <cn.jiguang.imui.chatinput.ChatInputView
-        android:id="@+id/chat_input"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        app:cameraBtnIcon="@drawable/aurora_menuitem_camera"
-        app:inputCursorDrawable="@drawable/aurora_edittext_cursor_bg"
-        app:inputEditTextBg="@drawable/aurora_edittext_bg"
-        app:inputHint="@string/chat_input_hint"
-        app:photoBtnIcon="@drawable/aurora_menuitem_photo"
-        app:sendBtnIcon="@drawable/aurora_menuitem_send"
-        app:voiceBtnIcon="@drawable/aurora_menuitem_mic" />
-
 </layout>

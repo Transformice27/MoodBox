@@ -71,9 +71,11 @@
     <color name="black_to_grey">#000000</color>
     <color name="white_to_1414">#FFFFFF</color>
     <color name="user_name_horizontal">#7377ff</color>
+    <color name="new_color_primary">#686BDD</color>
     <color name="white_to_black">#FFFFFF</color>
     <color name="fragment_center">#FFFFFF</color>
     <color name="button_stroke">#e8e8f2</color>
+    <color name="img_backgroud_gray">#EAEAEA</color>
 
 
     <color name="nb.read.bg_1">#FFFFFF</color>

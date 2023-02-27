@@ -12,6 +12,7 @@ import android.view.inputmethod.InputMethodManager;
 
 import com.blankj.utilcode.util.Utils;
 import com.hjq.toast.ToastUtils;
+import com.netease.nimlib.sdk.SDKOptions;
 import com.qmuiteam.qmui.skin.QMUISkinManager;
 import com.qmuiteam.qmui.widget.dialog.QMUIDialog;
 import com.qmuiteam.qmui.widget.dialog.QMUIDialogAction;
@@ -29,6 +30,7 @@ import java.text.SimpleDateFormat;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -107,7 +109,8 @@ public class Common {
             e.printStackTrace();
             return source.substring(0, 16);
         }*/
-        SimpleDateFormat sourceFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        // 加工String日期
+/*        SimpleDateFormat sourceFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         SimpleDateFormat dateFormat = new SimpleDateFormat( "yyyy-MM-dd HH:mm");
         try {
             Date sourceDate = sourceFormat.parse(source);
@@ -115,9 +118,41 @@ public class Common {
         } catch (ParseException e) {
             e.printStackTrace();
             return source.substring(0, 18);
-        }
+        }*/
+        // 直接操作时间戳
+        SimpleDateFormat dateFormat = new SimpleDateFormat( "yyyy-MM-dd HH:mm");
+        Date sourceDate = new Date(Long.valueOf(source));
+        return dateFormat.format(sourceDate);
     }
 
+    /*public static void createDialog(Context context){
+        QMUIDialog qmuiDialog = new QMUIDialog.MessageDialogBuilder(context)
+                .setTitle(context.getString(R.string.string_188))
+                .setMessage(context.getString(R.string.dont_catch_me))
+                .setSkinManager(QMUISkinManager.defaultInstance(context))
+                .addAction(context.getString(R.string.string_189), new QMUIDialogAction.ActionListener() {
+                    @Override
+                    public void onClick(QMUIDialog dialog, int index) {
+                        //保存SHOW_DIALOG 为false，不再提示
+                        Shaft.getMMKV().encode(Params.SHOW_DIALOG, false);
+                        dialog.dismiss();
+                    }
+                })
+                .addAction(context.getString(R.string.string_190), new QMUIDialogAction.ActionListener() {
+                    @Override
+                    public void onClick(QMUIDialog dialog, int index) {
+                        //保存SHOW_DIALOG 为true，需要继续提示
+                        Shaft.getMMKV().encode(Params.SHOW_DIALOG, true);
+                        dialog.dismiss();
+                    }
+                })
+                .create();
+        Window window = qmuiDialog.getWindow();
+        if (window != null) {
+            window.setWindowAnimations(R.style.dialog_animation_scale);
+        }
+        qmuiDialog.show();
+    }*/
     public static void createDialog(Context context){
         QMUIDialog qmuiDialog = new QMUIDialog.MessageDialogBuilder(context)
                 .setTitle(context.getString(R.string.string_188))
@@ -169,6 +204,22 @@ public class Common {
             }
         }
         return buffer.clone().readString(charset);
+    }
+
+    public static <T> String cutToJson(List<T> from) {
+        if (isEmpty(from)) {
+            return "";
+        }
+
+        if (from.size() > 5) {
+            List<T> temp = new ArrayList<>();
+            for (int i = 0; i < 5; i++) {
+                temp.add(from.get(i));
+            }
+            return Shaft.sGson.toJson(temp);
+        } else {
+            return Shaft.sGson.toJson(from);
+        }
     }
 
     public static <T> void showToast(T t) {

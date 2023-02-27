@@ -90,25 +90,27 @@ public class MoodBoxOperate {
     }
 
     public static void postLikeDefaultStarType(LettersBean lettersBean) {
-        if(Shaft.sSettings.isPrivateStar()){
+/*        if(Shaft.sSettings.isPrivateStar()){
             postLike(lettersBean, Params.TYPE_PRIVATE, false, 0);
         }else{
             postLike(lettersBean, Params.TYPE_PUBLIC, false, 0);
-        }
+        }*/
+        postLike(lettersBean, false, 0);
+
     }
 
-    public static void postLike(LettersBean lettersBean, String starType) {
-        postLike(lettersBean, starType, false, 0);
+    public static void postLike(LettersBean lettersBean) {
+        postLike(lettersBean, false, 0);
     }
 
-    public static void postLike(LettersBean lettersBean, String starType, boolean showRelated, int index) {
+    public static void postLike(LettersBean lettersBean, boolean showRelated, int index) {
         if (lettersBean == null) {
             return;
         }
 
         if (lettersBean.isIs_liked()) { //已点赞
             lettersBean.setIs_liked(false);
-            Retro.getAppApi().postDislikeIllust(sUserModel.getAccess_token(), lettersBean.getId())
+            Retro.getAppApi().postDislikeLetter(sUserModel.getAccess_token(), lettersBean.getId())
                     .subscribeOn(Schedulers.newThread())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(new ErrorCtrl<NullResponse>() {
@@ -119,12 +121,12 @@ public class MoodBoxOperate {
                             intent.putExtra(Params.IS_LIKED, false);
                             LocalBroadcastManager.getInstance(Shaft.getContext()).sendBroadcast(intent);
 
-                            Common.showToast(StringUtils.getString(R.string.cancel_like_illust));
+                            Common.showToast(StringUtils.getString(R.string.cancel_like_letter));
                         }
                     });
         } else { //点赞收藏
             lettersBean.setIs_liked(true);
-            Retro.getAppApi().postLikeIllust(sUserModel.getAccess_token(), lettersBean.getId(), starType)
+            Retro.getAppApi().postLikeLetter(sUserModel.getAccess_token(), lettersBean.getId())
                     .subscribeOn(Schedulers.newThread())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(new ErrorCtrl<NullResponse>() {
@@ -135,11 +137,12 @@ public class MoodBoxOperate {
                             intent.putExtra(Params.IS_LIKED, true);
                             LocalBroadcastManager.getInstance(Shaft.getContext()).sendBroadcast(intent);
 
-                            if (Params.TYPE_PUBLIC.equals(starType)) {
+/*                            if (Params.TYPE_PUBLIC.equals(starType)) {
                                 Common.showToast(StringUtils.getString(R.string.like_novel_success_public));
                             } else {
                                 Common.showToast(StringUtils.getString(R.string.like_novel_success_private));
-                            }
+                            }*/
+                            Common.showToast(StringUtils.getString(R.string.like_letter_success));
                         }
                     });
 

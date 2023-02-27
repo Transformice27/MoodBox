@@ -6,7 +6,7 @@ public class UserDetailResponse extends UserHolder implements Serializable, User
 
     private ProfileBean profile;
     private ProfilePublicityBean profile_publicity;
-    private WorkspaceBean workspace;
+//    private WorkspaceBean workspace;
 
     public ProfileBean getProfile() {
         return profile;
@@ -24,6 +24,7 @@ public class UserDetailResponse extends UserHolder implements Serializable, User
         this.profile_publicity = profile_publicity;
     }
 
+/*
     public WorkspaceBean getWorkspace() {
         return workspace;
     }
@@ -31,6 +32,7 @@ public class UserDetailResponse extends UserHolder implements Serializable, User
     public void setWorkspace(WorkspaceBean workspace) {
         this.workspace = workspace;
     }
+*/
 
     @Override
     public int getUserId() {

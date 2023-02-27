@@ -7,6 +7,8 @@ import android.view.View;
 import android.view.Window;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 
@@ -14,6 +16,10 @@ import com.facebook.rebound.SimpleSpringListener;
 import com.facebook.rebound.Spring;
 import com.facebook.rebound.SpringConfig;
 import com.facebook.rebound.SpringSystem;
+import com.netease.nimlib.sdk.SDKOptions;
+import com.netease.nimlib.sdk.auth.LoginInfo;
+import com.netease.yunxin.kit.corekit.im.IMKitClient;
+import com.netease.yunxin.kit.corekit.im.login.LoginCallback;
 import com.qmuiteam.qmui.skin.QMUISkinManager;
 import com.qmuiteam.qmui.widget.dialog.QMUIDialog;
 import com.qmuiteam.qmui.widget.dialog.QMUIDialogAction;
@@ -37,8 +43,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import cn.jpush.im.android.api.JMessageClient;
-import cn.jpush.im.api.BasicCallback;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import okhttp3.MultipartBody;
@@ -122,6 +126,8 @@ public class FragmentLogin extends BaseFragment<ActivityLoginBinding> {
             }
         });
         Common.showLog("2");
+        SDKOptions options = new SDKOptions();
+        options.appKey = "5b4b1e39c030e99ec60c9ea7d4a15f7f";
         baseBind.userLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -141,30 +147,28 @@ public class FragmentLogin extends BaseFragment<ActivityLoginBinding> {
                                 .subscribe(new NullCtrl<UserModel>() {
                                     @Override
                                     public void success(UserModel userModel) {
+                                        LoginInfo loginInfo = LoginInfo.LoginInfoBuilder.loginInfoDefault("admin","123123").build();
+                                        IMKitClient.loginIM(loginInfo,new LoginCallback<LoginInfo>() {
+                                            @Override
+                                            public void onError(int errorCode, @NonNull String errorMsg) {
+                                                //登录失败
+                                            }
+
+                                            @Override
+                                            public void onSuccess(@Nullable LoginInfo data) {
+                                                //登录成功
+                                            }
+                                        });
                                         Common.showToast(getString(R.string.string_new_1));
                                         Common.showLog(userModel.toString());
                                         userModel.getUser().setIs_login(true);
                                         Local.saveUser(userModel);
-
                                         UserEntity userEntity = new UserEntity();
                                         userEntity.setLoginTime(System.currentTimeMillis());
                                         userEntity.setUserID(userModel.getUser().getId());
                                         userEntity.setUserGson(Shaft.sGson.toJson(Local.getUser()));
 
                                         AppDatabase.getAppDatabase(mContext).historyDao().insertUser(userEntity);
-
-                                        // 登录极光IM
-                                        JMessageClient.login(username, password, new BasicCallback() {
-                                            @Override
-                                            public void gotResult(int i, String s) {
-                                                if(i == 0){
-                                                    //登录成功，跳转到聊天列表界面
-                                                    Common.showToast("极光IM登录成功："+s);
-                                                }else {
-                                                    Common.showToast("极光IM登录失败："+s);
-                                                }
-                                            }
-                                        });
 
                                         mActivity.finish();
                                         Common.restart();
@@ -281,7 +285,7 @@ public class FragmentLogin extends BaseFragment<ActivityLoginBinding> {
 
     @Override
     protected void initData() {
-        Common.showLog("4");
+
         if (Shaft.getMMKV().decodeBool(Params.SHOW_DIALOG, true)) {
             Common.createDialog(mContext);
         }

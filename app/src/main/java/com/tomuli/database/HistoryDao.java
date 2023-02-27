@@ -6,6 +6,8 @@ import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
+import com.tomuli.feature.FeatureEntity;
+
 import java.util.List;
 
 @Dao
@@ -71,4 +73,7 @@ public interface HistoryDao {
 
     @Query("SELECT * FROM user_table limit 1")
     UserEntity getCurrentUser();
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    void insertFeature(FeatureEntity holder);
 }

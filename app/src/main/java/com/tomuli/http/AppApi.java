@@ -2,10 +2,13 @@ package com.tomuli.http;
 
 import com.tomuli.model.ListArticle;
 import com.tomuli.model.ListLetter;
+import com.tomuli.model.ListIMoodBox;
 import com.tomuli.model.ListTrendingtag;
-import com.tomuli.model.LoginResponse;
 import com.tomuli.model.RecmdLetter;
 import com.tomuli.models.NullResponse;
+import com.tomuli.models.TomuliJSONRresponse;
+import com.tomuli.models.UserDetailResponse;
+import com.tomuli.models.UserFollowDetail;
 import com.tomuli.models.UserModel;
 
 import java.util.List;
@@ -19,13 +22,14 @@ import retrofit2.http.Header;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.Part;
-import retrofit2.http.Path;
 import retrofit2.http.Query;
 import retrofit2.http.Url;
 
 public interface AppApi {
     //用作各个页面请求数据
-    String API_BASE_URL = "http://192.168.2.33:8080/";
+//    String API_BASE_URL = "http://192.168.1.4:8080/";
+//    String API_BASE_URL = "http://192.168.2.33:8080/";
+    String API_BASE_URL = "http://192.168.2.78:8080/";
 
     @Multipart
     @POST("auth/login")
@@ -45,6 +49,10 @@ public interface AppApi {
     Observable<ListLetter> getNextLetter(@Header("Authorization") String token,
                                          @Url String next_url);
 
+    @GET
+    Observable<ListIMoodBox> getNextMoodBox(@Header("Authorization") String token,
+                                            @Url String next_url);
+
     @GET("/spotlight/articles")
     Observable<ListArticle> getArticles(@Query("category") String category);
 
@@ -63,15 +71,14 @@ public interface AppApi {
                                           @Field("user_id") int user_id);
 
     @FormUrlEncoded
-    @POST("v2/illust/bookmark/add")
-    Observable<NullResponse> postLikeIllust(@Header("Authorization") String token,
-                                            @Field("illust_id") int illust_id,
-                                            @Field("restrict") String restrict);
+    @POST("/letter/like")
+    Observable<NullResponse> postLikeLetter(@Header("Authorization") String token,
+                                            @Field("letter_id") int letter_id);
 
     @FormUrlEncoded
-    @POST("v1/illust/bookmark/delete")
-    Observable<NullResponse> postDislikeIllust(@Header("Authorization") String token,
-                                               @Field("illust_id") int illust_id);
+    @POST("letter/dislike")
+    Observable<NullResponse> postDislikeLetter(@Header("Authorization") String token,
+                                               @Field("letter_id") int letter_id);
 
     /*@GET("v1/trending-tags/{type}?filter=for_android&include_translated_tag_results=true")
     Observable<ListTrendingtag> getHotTags(@Header("Authorization") String token,
@@ -80,5 +87,27 @@ public interface AppApi {
 
     @GET("v1/trending-tags/hot")
     Observable<ListTrendingtag> getHotTags(@Header("Authorization") String token);
+
+    @GET("user/letters")
+    Observable<ListLetter> getUserSubmitLetter(@Header("Authorization") String token,
+                                               @Query("user_id") int user_id);
+
+    @GET("user/detail")
+    Observable<UserDetailResponse> getUserDetail(@Header("Authorization") String token,
+                                                 @Query("user_id") int user_id);
+
+    @GET("user/follow/detail")
+    Observable<UserFollowDetail> getFollowDetail(@Header("Authorization") String token,
+                                                 @Query("user_id") int user_id);
+
+    @Multipart
+    @POST("publish/letter")
+    Observable<TomuliJSONRresponse> publishLetter(@Header("Authorization") String token,
+                                                  @Part List<MultipartBody.Part> parts);
+
+    @GET("user/moodbox")
+    Observable<ListIMoodBox> getUserMoodBox(@Header("Authorization") String token,
+                                            @Query("user_id") int user_id);
+
 
 }

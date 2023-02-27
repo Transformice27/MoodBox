@@ -394,6 +394,8 @@ public class FragmentLetter extends SwipeFragment<FragmentLetterBinding> {
         });
 
         baseBind.userName.setText(letter.getUser().getName());
+        Common.showLog("date" + letter.getCreate_date());
+        Common.showLog("formeddate" + Common.getLocalYYYYMMDDHHMMString(letter.getCreate_date()));
         baseBind.postTime.setText(String.format("%s投递", Common.getLocalYYYYMMDDHHMMString(letter.getCreate_date())));
         baseBind.totalView.setText(String.valueOf(letter.getTotal_view()));
         baseBind.totalLike.setText(String.valueOf(letter.getTotal_like()));

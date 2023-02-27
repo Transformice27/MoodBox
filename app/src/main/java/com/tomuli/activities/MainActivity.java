@@ -15,6 +15,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -29,6 +30,11 @@ import androidx.viewpager.widget.ViewPager;
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
+import com.netease.yunxin.kit.common.ui.widgets.TitleBarView;
+import com.netease.yunxin.kit.conversationkit.ui.ConversationKitClient;
+import com.netease.yunxin.kit.conversationkit.ui.ConversationUIConfig;
+import com.netease.yunxin.kit.conversationkit.ui.IConversationViewLayout;
+import com.netease.yunxin.kit.conversationkit.ui.view.ConversationLayout;
 import com.qmuiteam.qmui.widget.dialog.QMUIDialog;
 import com.tbruyelle.rxpermissions3.RxPermissions;
 import com.tomuli.R;
@@ -37,6 +43,7 @@ import com.tomuli.databinding.ActivityCoverBinding;
 import com.tomuli.fragments.FragmentCenter;
 import com.tomuli.fragments.FragmentChat;
 import com.tomuli.fragments.FragmentLeft;
+import com.tomuli.fragments.FragmentPublish;
 import com.tomuli.fragments.FragmentViewPager;
 import com.tomuli.helper.DrawerLayoutHelper;
 import com.tomuli.helper.NavigationLocationHelper;
@@ -106,6 +113,9 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
                 } else if (item.getItemId() == R.id.action_4) {
                     baseBind.viewPager.setCurrentItem(3);
                     return true;
+                } else if (item.getItemId() == R.id.action_5) {
+                    baseBind.viewPager.setCurrentItem(4);
+                    return true;
                 }
                 return false;
             }
@@ -125,7 +135,7 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
                             ((FragmentCenter) baseFragment).forceRefresh();
                         }
                     }
-                } else if (item.getItemId() == R.id.action_3) {
+                } else if (item.getItemId() == R.id.action_4) {
                     for (Fragment baseFragment : baseFragments) {
                         if (baseFragment instanceof FragmentRight) {
                             ((FragmentRight) baseFragment).forceRefresh();
@@ -156,6 +166,8 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
                     baseBind.navigationView.setSelectedItemId(R.id.action_3);
                 } else if (position == 3) {
                     baseBind.navigationView.setSelectedItemId(R.id.action_4);
+                } else if (position == 4) {
+                    baseBind.navigationView.setSelectedItemId(R.id.action_5);
                 }
             }
 
@@ -180,17 +192,41 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
             baseBind.navigationView.inflateMenu(R.menu.main_activity0_with_r18);
             baseFragments = new Fragment[]{
                     new FragmentLeft(),
-                    new FragmentChat(),
                     new FragmentCenter(),
+                    new FragmentPublish(),
 //                    new FragmentRight(),
                     FragmentViewPager.newInstance(Params.VIEW_PAGER_R18),
+                    new FragmentChat(),
             };
         } else {
             baseBind.navigationView.inflateMenu(R.menu.main_activity0);
+            //1、实现点击事件
+            ConversationUIConfig config = new ConversationUIConfig();
+            //2、设置TitleBar不可见
+//            config.showTitleBar = false;
+            config.showTitleBarRightIcon = false;
+            config.showTitleBarRight2Icon = false;
+            config.showTitleBarLeftIcon = false;
+//            config.titleBarTitle = "你好IM";
+//            config.titleBarTitleColor = R.color.new_color_primary;
+            config.customLayout = new IConversationViewLayout() {
+                @Override
+                public void customizeConversationLayout(ConversationLayout conversationLayout) {
+                    TitleBarView titleBar = conversationLayout.getTitleBar();
+                    titleBar.setTitleColor(getResources().getColor(R.color.white, getTheme()));
+                    titleBar.setTitle(getResources().getString(R.string.message));
+                    titleBar.setPadding(450,0,0,0);
+                    titleBar.setBackgroundColor(getResources().getColor(R.color.new_color_primary, getTheme()));
+                }
+            };
+            ConversationKitClient.setConversationUIConfig(config);
             baseFragments = new Fragment[]{
                     new FragmentLeft(),
                     new FragmentCenter(),
 //                    new FragmentRight()
+                    new FragmentPublish(),
+                    new FragmentChat(),
+                    new FragmentChat(),
             };
         }
         baseBind.viewPager.setAdapter(new FragmentPagerAdapter(getSupportFragmentManager()) {
@@ -268,8 +304,8 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "关于软件");
                 break;
             case R.id.main_page:
-//                intent = new Intent(mContext, UserActivity.class);
-//                intent.putExtra(Params.USER_ID, sUserModel.getUser().getId());
+                intent = new Intent(mContext, UActivity.class);
+                intent.putExtra(Params.USER_ID, sUserModel.getUser().getId());
                 break;
             case R.id.nav_reverse:
                 selectPhoto();

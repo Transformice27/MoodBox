@@ -19,6 +19,9 @@ import com.hjq.toast.ToastUtils;
 import com.billy.android.swipe.SmartSwipeBack;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
+import com.netease.nimlib.sdk.SDKOptions;
+import com.netease.nimlib.sdk.auth.LoginInfo;
+import com.netease.yunxin.kit.corekit.im.IMKitClient;
 import com.scwang.smart.refresh.layout.SmartRefreshLayout;
 import com.scwang.smart.refresh.footer.ClassicsFooter;
 import com.scwang.smart.refresh.header.ClassicsHeader;
@@ -34,7 +37,6 @@ import com.tomuli.utils.Local;
 import com.tomuli.utils.Settings;
 import com.tomuli.viewmodel.AppLevelViewModel;
 
-import cn.jpush.im.android.api.JMessageClient;
 import me.jessyan.progressmanager.ProgressManager;
 import okhttp3.OkHttpClient;
 
@@ -75,10 +77,10 @@ public class Shaft extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-
-        // 初始化JMessageClient
-        JMessageClient.setDebugMode(true);
-        JMessageClient.init(this);
+        SDKOptions options = new SDKOptions();
+        options.appKey = "5b4b1e39c030e99ec60c9ea7d4a15f7f";
+        LoginInfo loginInfo = LoginInfo.LoginInfoBuilder.loginInfoDefault("admin", "123123").build();
+        IMKitClient.init(this,loginInfo,options);
 
         //初始化context
         sContext = this;

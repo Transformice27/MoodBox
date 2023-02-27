@@ -9,6 +9,8 @@ import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
+import com.tomuli.feature.FeatureEntity;
+
 @Database(
         entities = {
                 LetterHistoryEntity.class, //浏览历史
@@ -19,7 +21,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 //                ImageEntity.class, //用不到
                 MuteEntity.class, //记录用户屏蔽的标签
                 UUIDEntity.class, //记录用户屏蔽的标签
-//                FeatureEntity.class, //记录用户收藏的精华列表
+                FeatureEntity.class, //记录用户收藏的精华列表
 //                DownloadingEntity.class //记录用户正在下载中的列表
         },
         version = 25,
