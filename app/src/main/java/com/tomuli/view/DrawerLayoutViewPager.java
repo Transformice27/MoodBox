@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import androidx.viewpager.widget.ViewPager;
 
 import com.blankj.utilcode.util.ScreenUtils;
+import com.tomuli.utils.Common;
 
 public class DrawerLayoutViewPager extends ViewPager {
 

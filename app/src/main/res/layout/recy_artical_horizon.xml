@@ -13,7 +13,7 @@
         android:layout_height="160dp">
 
         <com.makeramen.roundedimageview.RoundedImageView
-            android:id="@+id/illust_image"
+            android:id="@+id/letter_image"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="centerCrop"
@@ -23,7 +23,7 @@
         <View
             android:layout_width="match_parent"
             android:background="@drawable/bottom_gradient"
-            android:layout_alignBottom="@+id/illust_image"
+            android:layout_alignBottom="@+id/letter_image"
             android:layout_height="36dp">
 
         </View>
@@ -32,7 +32,7 @@
             android:id="@+id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignBottom="@+id/illust_image"
+            android:layout_alignBottom="@+id/letter_image"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="3"

@@ -19,6 +19,7 @@ import com.qmuiteam.qmui.widget.dialog.QMUIDialogAction;
 import com.tomuli.R;
 import com.tomuli.activities.MainActivity;
 import com.tomuli.activities.Shaft;
+import com.tomuli.activities.UActivity;
 import com.tomuli.models.UserContainer;
 
 import java.io.IOException;
@@ -80,11 +81,11 @@ public class Common {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
     }
 
-/*    public static void showUser(Context context, UserContainer userContainer) {
-        Intent intent = new Intent(context, UserActivity.class);
+    public static void showUser(Context context, UserContainer userContainer) {
+        Intent intent = new Intent(context, UActivity.class);
         intent.putExtra(Params.USER_ID, userContainer.getUserId());
         context.startActivity(intent);
-    }*/
+    }
 
 
 

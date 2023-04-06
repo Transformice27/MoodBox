@@ -17,6 +17,9 @@
     <dimen name="eighty_dp">80dp</dimen>
     <dimen name="ninety_six">96dp</dimen>
     <dimen name="ninety_eight_dp">96dp</dimen>
+    <dimen name="dimen_120_dp">120dp</dimen>
+    <dimen name="dimen_130_dp">130dp</dimen>
+    <dimen name="dimen_140_dp">140dp</dimen>
     <dimen name="article_horizontal_height">160dp</dimen>
 
 

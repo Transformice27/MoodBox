@@ -11,7 +11,6 @@
     <string name="title_activity_blank">BlankActivity</string>
 
 
-
     <string name="empty_list_1">居然啥也没有</string>
     <string name="empty_list_2">居然啥也没有</string>
     <string name="empty_list_3">居然啥也没有</string>
@@ -37,6 +36,7 @@
     <string name="copy_to_clipboard">已复制</string>
     <string name="now_login">登录（需要开代理）</string>
     <string name="has_no_account">没有账号?</string>
+    <string name="daily_mood">心情好的时候，感觉自己拥有了全世界。</string>
     <string name="go_to_login">我要登录</string>
     <string name="now_sign">注册</string>
     <string name="next_step">下一步</string>
@@ -100,7 +100,7 @@
     <string name="has_download">已完成</string>
     <string name="has_copyed">已复制到剪贴板</string>
     <string name="no_info">暂无信息</string>
-    <string name="like_success_public">关注成功~(公开的)</string>
+    <string name="like_success">关注成功~</string>
     <string name="like_success_private">关注成功~(非公开的)</string>
     <string name="like_novel_success_public">收藏成功~(公开的)</string>
     <string name="like_novel_success_private">收藏成功~(非公开的)</string>
@@ -590,7 +590,7 @@
     <string name="string_391">公开</string>
     <string name="string_392">私人</string>
     <string name="string_393">作品二级详情翻页模式</string>
-    <item type="id" name="tag_image_url"></item>
+    <item name="tag_image_url" type="id"></item>
     <string name="string_394">文本</string>
     <string name="string_395">关键词</string>
     <string name="string_396">收藏作品时展示关联作品</string>
@@ -657,18 +657,17 @@
 
     <string name="string_new_1">发送登录请求</string>
 
-<!--    暂未开发功能文字-->
+    <!--    暂未开发功能文字-->
     <string name="string_close_1">暂时不支持该功能喔</string>
     <string name="string_close_2">此处调用下载</string>
     <string name="string_upload_image_full">最多只能上传七张哦</string>
+    <string name="conversation_empty_tip">暂无会话</string>
 
     <string name="chat_input_hint">请输入：</string>
 
     <string name="message">消息</string>
     <string name="picker_str_sure">确认</string>
     <string name="picker_str_error">取消</string>
-
-
 
 
 </resources>

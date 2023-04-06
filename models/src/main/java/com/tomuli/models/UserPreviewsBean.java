@@ -1,6 +1,7 @@
 package com.tomuli.models;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 public class UserPreviewsBean extends UserHolder implements Serializable, UserContainer, Starable{
@@ -13,7 +14,7 @@ public class UserPreviewsBean extends UserHolder implements Serializable, UserCo
 
     private boolean is_muted;
     private List<LettersBean> letters;
-    private List<NovelBean> novels;
+    private List<NovelBean> novels; //  暂不改名， 暂返回为空 可用作心情
 
     public boolean isIs_muted() {
         return is_muted;
@@ -32,7 +33,7 @@ public class UserPreviewsBean extends UserHolder implements Serializable, UserCo
     }
 
     public List<NovelBean> getNovels() {
-        return novels;
+        return new ArrayList<>();
     }
 
     public void setNovels(List<NovelBean> novels) {

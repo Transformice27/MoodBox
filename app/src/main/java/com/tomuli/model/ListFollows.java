@@ -1,12 +1,12 @@
 package com.tomuli.model;
 
 import com.tomuli.interfaces.ListShow;
-import com.tomuli.models.SpotlightArticlesBean;
+import com.tomuli.models.SpotlightFollowsBean;
 
 import java.util.List;
 
 
-public class ListArticle implements ListShow<SpotlightArticlesBean> {
+public class ListFollows implements ListShow<SpotlightFollowsBean> {
 
 
     /**
@@ -15,7 +15,7 @@ public class ListArticle implements ListShow<SpotlightArticlesBean> {
      */
 
     private String next_url;
-    private List<SpotlightArticlesBean> spotlight_articles;
+    private List<SpotlightFollowsBean> spotlight_articles;
 
     public String getNext_url() {
         return next_url;
@@ -25,16 +25,16 @@ public class ListArticle implements ListShow<SpotlightArticlesBean> {
         this.next_url = next_url;
     }
 
-    public List<SpotlightArticlesBean> getSpotlight_articles() {
+    public List<SpotlightFollowsBean> getSpotlight_articles() {
         return spotlight_articles;
     }
 
-    public void setSpotlight_articles(List<SpotlightArticlesBean> spotlight_articles) {
+    public void setSpotlight_articles(List<SpotlightFollowsBean> spotlight_articles) {
         this.spotlight_articles = spotlight_articles;
     }
 
     @Override
-    public List<SpotlightArticlesBean> getList() {
+    public List<SpotlightFollowsBean> getList() {
         return spotlight_articles;
     }
 

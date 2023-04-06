@@ -11,6 +11,10 @@
 
     <!-- 自定义四角矩形ImageView 的四个圆角属性 -->
     <declare-styleable name="RoundImageView">
-        <attr name="radius" format="dimension"/>
+        <attr name="radius" format="dimension" />
+    </declare-styleable>
+    <declare-styleable name="FullscreenAttrs">
+        <attr name="fullscreenBackgroundColor" format="color" />
+        <attr name="fullscreenTextColor" format="color" />
     </declare-styleable>
 </resources>

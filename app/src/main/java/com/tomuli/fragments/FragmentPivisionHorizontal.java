@@ -16,9 +16,10 @@ import com.tomuli.core.BaseRepo;
 import com.tomuli.databinding.FragmentPivisionHorizontalBinding;
 import com.tomuli.databinding.RecyArticalHorizonBinding;
 import com.tomuli.interfaces.OnItemClickListener;
-import com.tomuli.model.ListArticle;
-import com.tomuli.models.SpotlightArticlesBean;
+import com.tomuli.model.ListFollows;
+import com.tomuli.models.SpotlightFollowsBean;
 import com.tomuli.repo.MoodBoxRepo;
+import com.tomuli.utils.Common;
 import com.tomuli.utils.DensityUtil;
 import com.tomuli.utils.Params;
 import com.tomuli.view.LinearItemHorizontalDecoration;
@@ -29,16 +30,16 @@ import jp.wasabeef.recyclerview.animators.BaseItemAnimator;
 import jp.wasabeef.recyclerview.animators.FadeInLeftAnimator;
 
 public class FragmentPivisionHorizontal extends NetListFragment<FragmentPivisionHorizontalBinding,
-        ListArticle, SpotlightArticlesBean> {
+        ListFollows, SpotlightFollowsBean> {
 
     @Override
-    public BaseAdapter<SpotlightArticlesBean, RecyArticalHorizonBinding> adapter() {
+    public BaseAdapter<SpotlightFollowsBean, RecyArticalHorizonBinding> adapter() {
         return new MoodBoxAdapter(allItems, mContext).setOnItemClickListener(new OnItemClickListener() {
             @Override
             public void onItemClick(View v, int position, int viewType) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "网页链接");
-                intent.putExtra(Params.URL, allItems.get(position).getArticle_url());
+//                intent.putExtra(Params.URL, allItems.get(position).getFollow_url());
                 intent.putExtra(Params.TITLE, getString(R.string.pixiv_special));
                 intent.putExtra(Params.PREFER_PRESERVE, true);
                 startActivity(intent);
@@ -92,7 +93,7 @@ public class FragmentPivisionHorizontal extends NetListFragment<FragmentPivision
     }
 
     @Override
-    public void onFirstLoaded(List<SpotlightArticlesBean> spotlightArticlesBeans) {
+    public void onFirstLoaded(List<SpotlightFollowsBean> SpotlightFollowsBeans) {
         mRefreshLayout.setEnableRefresh(true);
         mRefreshLayout.setEnableLoadMore(false);
     }

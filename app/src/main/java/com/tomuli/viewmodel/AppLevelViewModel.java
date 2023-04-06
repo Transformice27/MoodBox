@@ -6,6 +6,8 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.MutableLiveData;
 
+import com.tomuli.utils.Common;
+
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
@@ -91,24 +93,27 @@ public class AppLevelViewModel extends AndroidViewModel {
         public static final int UNKNOWN = 0;
         public static final int NOT_FOLLOW = 1;
         public static final int FOLLOWED = 2;
-        public static final int FOLLOWED_PUBLIC = 3;
-        public static final int FOLLOWED_PRIVATE = 4;
+//        public static final int FOLLOWED_PUBLIC = 3;
+//        public static final int FOLLOWED_PRIVATE = 4;
 
         public static boolean isFollowed(int status) {
-            return status == FOLLOWED || status == FOLLOWED_PUBLIC || status == FOLLOWED_PRIVATE;
+//            return status == FOLLOWED || status == FOLLOWED_PUBLIC || status == FOLLOWED_PRIVATE;
+            return status == FOLLOWED;
         }
 
         public static boolean isPreciseFollow(int status) {
-            return status == FOLLOWED_PUBLIC || status == FOLLOWED_PRIVATE;
+//            return status == FOLLOWED_PUBLIC || status == FOLLOWED_PRIVATE;
+            return status == FOLLOWED;
+
         }
 
-        public static boolean isPublicFollowed(int status) {
-            return status == FOLLOWED_PUBLIC;
-        }
-
-        public static boolean isPrivateFollowed(int status) {
-            return status == FOLLOWED_PRIVATE;
-        }
+//        public static boolean isPublicFollowed(int status) {
+//            return status == FOLLOWED_PUBLIC;
+//        }
+//
+//        public static boolean isPrivateFollowed(int status) {
+//            return status == FOLLOWED_PRIVATE;
+//        }
     }
 
     public static class StarIllustStatus {

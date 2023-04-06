@@ -120,11 +120,11 @@ public class UActivity extends BaseActivity<ActivityNewUserBinding> implements D
                     public void success(UserFollowDetail userFollowDetail) {
                         //mUserViewModel.getUserFollowDetail().setValue(userFollowDetail);
                         int followStatus = AppLevelViewModel.FollowUserStatus.NOT_FOLLOW;
-                        if (userFollowDetail.isPublicFollow()) {
+/*                        if (userFollowDetail.isPublicFollow()) {
                             followStatus = AppLevelViewModel.FollowUserStatus.FOLLOWED_PUBLIC;
                         } else if (userFollowDetail.isPrivateFollow()) {
                             followStatus = AppLevelViewModel.FollowUserStatus.FOLLOWED_PRIVATE;
-                        } else if (userFollowDetail.isFollow()) {
+                        } else*/ if (userFollowDetail.isFollow()) {
                             followStatus = AppLevelViewModel.FollowUserStatus.FOLLOWED;
                         }
                         Shaft.appViewModel.updateFollowUserStatus(userID, followStatus);
@@ -157,19 +157,19 @@ public class UActivity extends BaseActivity<ActivityNewUserBinding> implements D
                         MoodBoxOperate.postUnFollowUser(data.getUser().getId());
                         data.getUser().setIs_followed(false);
                     } else {
-                        MoodBoxOperate.postFollowUser(data.getUser().getId(), Params.TYPE_PUBLIC);
+                        MoodBoxOperate.postFollowUser(data.getUser().getId());
                         data.getUser().setIs_followed(true);
                     }
                 }
             });
-            baseBind.starUser.setOnLongClickListener(v1 -> {
+/*            baseBind.starUser.setOnLongClickListener(v1 -> {
                 Integer integerValue = Shaft.appViewModel.getFollowUserLiveData(userID).getValue();
                 if (!AppLevelViewModel.FollowUserStatus.isFollowed(integerValue)) {
                     data.getUser().setIs_followed(true);
                 }
-                MoodBoxOperate.postFollowUser(data.getUser().getId(), Params.TYPE_PRIVATE);
+                MoodBoxOperate.postFollowUser(data.getUser().getId());
                 return true;
-            });
+            });*/
         }
 
         baseBind.centerHeader.setVisibility(View.VISIBLE);
@@ -229,11 +229,11 @@ public class UActivity extends BaseActivity<ActivityNewUserBinding> implements D
     private void updateFollowUserUI(int status){
         if(AppLevelViewModel.FollowUserStatus.isFollowed(status)){
             baseBind.starUser.setText(R.string.string_177);
-            if(AppLevelViewModel.FollowUserStatus.isPrivateFollowed(status)){
-                baseBind.starUser.setBackgroundResource(R.drawable.follow_button_stroke_new_dotted);
-            }else{
+//            if(AppLevelViewModel.FollowUserStatus.isPrivateFollowed(status)){
+//                baseBind.starUser.setBackgroundResource(R.drawable.follow_button_stroke_new_dotted);
+//            }else{
                 baseBind.starUser.setBackgroundResource(R.drawable.follow_button_stroke_new);
-            }
+//            }
         }else{
             baseBind.starUser.setText(R.string.string_178);
             baseBind.starUser.setBackgroundResource(R.drawable.follow_button_stroke_new);

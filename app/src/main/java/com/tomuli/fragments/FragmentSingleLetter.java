@@ -339,7 +339,7 @@ public class FragmentSingleLetter extends BaseFragment<FragmentSingleLetterBindi
                     MoodBoxOperate.postUnFollowUser(letter.getUser().getId());
                     letter.getUser().setIs_followed(false);
                 } else {
-                    MoodBoxOperate.postFollowUser(letter.getUser().getId(), Params.TYPE_PUBLIC);
+                    MoodBoxOperate.postFollowUser(letter.getUser().getId());
                     letter.getUser().setIs_followed(true);
                 }
             }
@@ -350,7 +350,7 @@ public class FragmentSingleLetter extends BaseFragment<FragmentSingleLetterBindi
             if (!AppLevelViewModel.FollowUserStatus.isFollowed(integerValue)) {
                 letter.getUser().setIs_followed(true);
             }
-            MoodBoxOperate.postFollowUser(letter.getUser().getId(), Params.TYPE_PRIVATE);
+            MoodBoxOperate.postFollowUser(letter.getUser().getId());
             return true;
         });
 

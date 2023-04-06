@@ -22,6 +22,7 @@ import com.tomuli.feature.FeatureEntity;
                 MuteEntity.class, //记录用户屏蔽的标签
                 UUIDEntity.class, //记录用户屏蔽的标签
                 FeatureEntity.class, //记录用户收藏的精华列表
+                IMessageEntity.class
 //                DownloadingEntity.class //记录用户正在下载中的列表
         },
         version = 25,
@@ -72,6 +73,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract HistoryDao historyDao();
 
 //    public abstract DownloadDao downloadDao();
+
+    public abstract IMessageDao iMessageDao();
 //
     public abstract SearchDao searchDao();
 

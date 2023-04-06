@@ -87,9 +87,7 @@ public class FragmentLogin extends BaseFragment<ActivityLoginBinding> {
     public void initView() {
         Common.showLog("初始化登陆注册页面");
         baseBind.toolbar.setPadding(0, Shaft.statusHeight, 0, 0);
-        Common.showLog("padding");
         baseBind.toolbar.inflateMenu(R.menu.login_menu);
-        Common.showLog("menu");
         baseBind.toolbar.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
@@ -103,8 +101,8 @@ public class FragmentLogin extends BaseFragment<ActivityLoginBinding> {
                 return false;
             }
         });
+        Shaft.setColdStart(true);
         setTitle();
-        Common.showLog("1");
         baseBind.title.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -125,9 +123,6 @@ public class FragmentLogin extends BaseFragment<ActivityLoginBinding> {
                 }
             }
         });
-        Common.showLog("2");
-        SDKOptions options = new SDKOptions();
-        options.appKey = "5b4b1e39c030e99ec60c9ea7d4a15f7f";
         baseBind.userLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -148,30 +143,31 @@ public class FragmentLogin extends BaseFragment<ActivityLoginBinding> {
                                     @Override
                                     public void success(UserModel userModel) {
                                         LoginInfo loginInfo = LoginInfo.LoginInfoBuilder.loginInfoDefault("admin","123123").build();
+                                        Common.showToast(getString(R.string.string_new_1));
+                                        Common.showLog(userModel.toString());
                                         IMKitClient.loginIM(loginInfo,new LoginCallback<LoginInfo>() {
                                             @Override
                                             public void onError(int errorCode, @NonNull String errorMsg) {
                                                 //登录失败
+                                                Common.showToast("登陆失败");
                                             }
 
                                             @Override
                                             public void onSuccess(@Nullable LoginInfo data) {
                                                 //登录成功
+                                                userModel.getUser().setIs_login(true);
+                                                Local.saveUser(userModel);
+                                                UserEntity userEntity = new UserEntity();
+                                                userEntity.setLoginTime(System.currentTimeMillis());
+                                                userEntity.setUserID(userModel.getUser().getId());
+                                                userEntity.setUserGson(Shaft.sGson.toJson(Local.getUser()));
+
+                                                AppDatabase.getAppDatabase(mContext).historyDao().insertUser(userEntity);
+
+                                                mActivity.finish();
+                                                Common.restart();
                                             }
                                         });
-                                        Common.showToast(getString(R.string.string_new_1));
-                                        Common.showLog(userModel.toString());
-                                        userModel.getUser().setIs_login(true);
-                                        Local.saveUser(userModel);
-                                        UserEntity userEntity = new UserEntity();
-                                        userEntity.setLoginTime(System.currentTimeMillis());
-                                        userEntity.setUserID(userModel.getUser().getId());
-                                        userEntity.setUserGson(Shaft.sGson.toJson(Local.getUser()));
-
-                                        AppDatabase.getAppDatabase(mContext).historyDao().insertUser(userEntity);
-
-                                        mActivity.finish();
-                                        Common.restart();
                                     }
                                 });
 /*                openProxyHint(() -> {
@@ -185,7 +181,6 @@ public class FragmentLogin extends BaseFragment<ActivityLoginBinding> {
                 });*/
             }
         });
-        Common.showLog("3");
         baseBind.nextStep.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

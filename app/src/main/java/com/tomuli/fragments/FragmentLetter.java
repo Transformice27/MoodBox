@@ -374,11 +374,12 @@ public class FragmentLetter extends SwipeFragment<FragmentLetterBinding> {
             @Override
             public void onClick(View v) {
                 Integer integerValue = Shaft.appViewModel.getFollowUserLiveData(letter.getUser().getId()).getValue();
+                Common.showToast(integerValue);
                 if (AppLevelViewModel.FollowUserStatus.isFollowed(integerValue)) {
                     MoodBoxOperate.postUnFollowUser(letter.getUser().getId());
                     letter.getUser().setIs_followed(false);
                 } else {
-                    MoodBoxOperate.postFollowUser(letter.getUser().getId(), Params.TYPE_PUBLIC);
+                    MoodBoxOperate.postFollowUser(letter.getUser().getId());
                     letter.getUser().setIs_followed(true);
                 }
             }
@@ -389,13 +390,11 @@ public class FragmentLetter extends SwipeFragment<FragmentLetterBinding> {
             if (!AppLevelViewModel.FollowUserStatus.isFollowed(integerValue)) {
                 letter.getUser().setIs_followed(true);
             }
-            MoodBoxOperate.postFollowUser(letter.getUser().getId(), Params.TYPE_PRIVATE);
+            MoodBoxOperate.postFollowUser(letter.getUser().getId());
             return true;
         });
 
         baseBind.userName.setText(letter.getUser().getName());
-        Common.showLog("date" + letter.getCreate_date());
-        Common.showLog("formeddate" + Common.getLocalYYYYMMDDHHMMString(letter.getCreate_date()));
         baseBind.postTime.setText(String.format("%s投递", Common.getLocalYYYYMMDDHHMMString(letter.getCreate_date())));
         baseBind.totalView.setText(String.valueOf(letter.getTotal_view()));
         baseBind.totalLike.setText(String.valueOf(letter.getTotal_like()));
@@ -469,6 +468,7 @@ public class FragmentLetter extends SwipeFragment<FragmentLetterBinding> {
         Shaft.appViewModel.getFollowUserLiveData(letter.getUser().getId()).observe(this, new Observer<Integer>() {
             @Override
             public void onChanged(Integer integer) {
+                Common.showLog("改变" + integer);
                 updateFollowUserUI(integer);
             }
         });

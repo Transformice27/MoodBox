@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="100dp">
+
+    <TextView
+        android:id="@+id/weeks"
+        android:layout_width="50dp"
+        android:layout_marginBottom="@dimen/dimen_20_dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:textColor="@color/weeks_text"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:textSize="15sp"/>
+
+    <TextView
+        android:visibility="invisible"
+        android:id="@+id/dateNumber_before_unselected"
+        android:layout_width="50dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/white"
+        android:layout_marginTop="@dimen/dimen_8_dp"
+        android:paddingTop="@dimen/dimen_10_dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:textSize="16sp" />
+
+    <com.tomuli.view.HollowTextView
+        android:visibility="invisible"
+        android:id="@+id/dateNumber_before_selected"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="10dp"
+        android:paddingTop="@dimen/dimen_12_dp"
+        android:gravity="center_horizontal"
+        android:textStyle="bold|italic"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:textSize="16sp" />
+
+    <TextView
+        android:visibility="invisible"
+        android:id="@+id/dateNumber_after"
+        android:layout_width="50dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/weeks_text"
+        android:layout_marginTop="8dp"
+        android:paddingTop="@dimen/dimen_10_dp"
+        android:gravity="center_horizontal"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:textSize="16sp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

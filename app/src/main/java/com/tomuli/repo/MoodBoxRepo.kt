@@ -3,19 +3,19 @@ package com.tomuli.repo
 
 import com.tomuli.core.RemoteRepo
 import com.tomuli.http.Retro
-import com.tomuli.model.ListArticle
+import com.tomuli.model.ListFollows
 import io.reactivex.Observable
 
 open class MoodBoxRepo(
     private val dataType: String?,
     private val isHorizontal: Boolean
-) : RemoteRepo<ListArticle>() {
+) : RemoteRepo<ListFollows>() {
 
-    override fun initApi(): Observable<ListArticle> {
-        return Retro.getAppApi().getArticles(dataType)
+    override fun initApi(): Observable<ListFollows> {
+        return Retro.getAppApi().getFollows(token())
     }
 
-    override fun initNextApi(): Observable<ListArticle>? {
+    override fun initNextApi(): Observable<ListFollows>? {
         if (isHorizontal) {
             return null
         }

@@ -169,13 +169,20 @@ dependencies {
     implementation "io.noties.markwon:core:4.6.2"
 
     // 会话列表功能组件
-    implementation "com.netease.yunxin.kit.conversation:conversationkit-ui:9.3.0"
+    implementation "com.netease.yunxin.kit.conversation:conversationkit-ui:9.4.0"
     // 聊天功能组件
-    implementation "com.netease.yunxin.kit.chat:chatkit-ui:9.3.0"
+    implementation "com.netease.yunxin.kit.chat:chatkit-ui:9.4.0"
 
     // 图片选择库
     implementation 'com.ypx.yimagepicker:androidx:3.1.4'
 
+    // 毛玻璃效果
+    implementation 'com.github.centerzx:ShapeBlurView:1.0.5'
+
+    //小工就包 hutool
+    implementation 'cn.hutool:hutool-all:5.8.16'
+
+//    implementation 'com.github.FlyJingFish:HollowTextView:1.0.5'
     implementation project(path: ':models')
     implementation project(path: ':progressmanager')
     implementation project(path: ':flowlayout-lib')

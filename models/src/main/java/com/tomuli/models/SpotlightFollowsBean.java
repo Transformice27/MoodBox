@@ -1,22 +1,18 @@
 package com.tomuli.models;
 
-public class SpotlightArticlesBean {
+public class SpotlightFollowsBean {
     /**
      * id : 4371
      * title : 1个小时创造的奇迹！难以相信是one draw的插画作品特辑
-     * pure_title : 难以相信是one draw的插画作品特辑
      * thumbnail : https://i.pximg.net/c/540x540_70/img-master/img/2017/05/13/19/34/51/62879517_p0_master1200.jpg
-     * article_url : https://www.pixivision.net/zh/a/4371
      * publish_date : 2019-05-22T18:00:00+09:00
-     * category : spotlight
-     * subcategory_label : 插画
+     * category : 关注者推荐
+     * subcategory_label : 日签/信封
      */
 
     private int id;
     private String title;
-    private String pure_title;
     private String thumbnail;
-    private String article_url;
     private String publish_date;
     private String category;
     private String subcategory_label;
@@ -37,28 +33,12 @@ public class SpotlightArticlesBean {
         this.title = title;
     }
 
-    public String getPure_title() {
-        return pure_title;
-    }
-
-    public void setPure_title(String pure_title) {
-        this.pure_title = pure_title;
-    }
-
     public String getThumbnail() {
         return thumbnail;
     }
 
     public void setThumbnail(String thumbnail) {
         this.thumbnail = thumbnail;
-    }
-
-    public String getArticle_url() {
-        return article_url;
-    }
-
-    public void setArticle_url(String article_url) {
-        this.article_url = article_url;
     }
 
     public String getPublish_date() {

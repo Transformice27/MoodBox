@@ -6,36 +6,45 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
-import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
-import android.content.res.Configuration;
-import android.net.ConnectivityManager;
+import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.Gravity;
-
-import androidx.annotation.NonNull;
-
 import com.hjq.toast.ToastUtils;
 import com.billy.android.swipe.SmartSwipeBack;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.netease.nimlib.sdk.SDKOptions;
-import com.netease.nimlib.sdk.auth.LoginInfo;
+import com.netease.yunxin.kit.alog.ALog;
 import com.netease.yunxin.kit.corekit.im.IMKitClient;
+import com.netease.yunxin.kit.corekit.im.repo.SettingRepo;
+import com.netease.yunxin.kit.corekit.im.utils.IMKitUtils;
+import com.netease.yunxin.kit.corekit.im.utils.RouterConstant;
+import com.netease.yunxin.kit.corekit.route.XKitRouter;
 import com.scwang.smart.refresh.layout.SmartRefreshLayout;
 import com.scwang.smart.refresh.footer.ClassicsFooter;
 import com.scwang.smart.refresh.header.ClassicsHeader;
 import com.tencent.mmkv.MMKV;
 import com.tomuli.R;
+import com.tomuli.core.NimSDKOptionConfig;
+import com.tomuli.crash.AppCrashHandler;
 import com.tomuli.feature.ToastStyle;
+import com.tomuli.fragments.FragmentLogin;
 import com.tomuli.helper.ShortcutHelper;
 import com.tomuli.helper.ThemeHelper;
 import com.tomuli.models.UserModel;
 import com.tomuli.notification.NetWorkStateReceiver;
+import com.tomuli.push.PushMessageHandler;
+import com.tomuli.utils.Constant;
+import com.tomuli.utils.DataUtils;
 import com.tomuli.utils.DensityUtil;
 import com.tomuli.utils.Local;
 import com.tomuli.utils.Settings;
 import com.tomuli.viewmodel.AppLevelViewModel;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import me.jessyan.progressmanager.ProgressManager;
 import okhttp3.OkHttpClient;
@@ -50,6 +59,9 @@ public class Shaft extends Application {
     private OkHttpClient mOkHttpClient;
     private static MMKV mmkv;
     public static AppLevelViewModel appViewModel;
+    private static boolean coldStart = false;
+    private static int foregroundActCount = 0;
+    private static final String TAG = "IMApplication";
 
     /**
      * 状态栏高度，初始化
@@ -77,10 +89,6 @@ public class Shaft extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        SDKOptions options = new SDKOptions();
-        options.appKey = "5b4b1e39c030e99ec60c9ea7d4a15f7f";
-        LoginInfo loginInfo = LoginInfo.LoginInfoBuilder.loginInfoDefault("admin", "123123").build();
-        IMKitClient.init(this,loginInfo,options);
 
         //初始化context
         sContext = this;
@@ -88,19 +96,11 @@ public class Shaft extends Application {
         //0.0127254
 
         sPreferences = getSharedPreferences(LOCAL_DATA, Context.MODE_PRIVATE);
-
         MMKV.initialize(this);
-
         sUserModel = Local.getUser();
-
-
         sSettings = Local.getSettings();
-
         updateTheme();
-
         ThemeHelper.applyTheme(null, sSettings.getThemeType());
-
-
         this.mOkHttpClient = ProgressManager.getInstance().with(new OkHttpClient.Builder()).build();
 
         //计算状态栏高度并赋值
@@ -141,6 +141,98 @@ public class Shaft extends Application {
         ShortcutHelper.addAppShortcuts();
 
         appViewModel = new AppLevelViewModel(this);
+
+        // IMKit初始化
+//        registerActivityLifeCycle();
+//        AppCrashHandler.getInstance().initCrashHandler(this);
+//        Thread.setDefaultUncaughtExceptionHandler(AppCrashHandler.getInstance());
+
+        initUIKit();
+        // temp register for mine
+//        XKitRouter.registerRouter(RouterConstant.PATH_MINE_INFO_PAGE, MineInfoActivity.class);
+    }
+
+    private void initUIKit() {
+        SDKOptions options = NimSDKOptionConfig.getSDKOptions(this, DataUtils.readAppKey(this));
+        IMKitClient.init(this, null, options);
+        ALog.d(Constant.PROJECT_TAG, TAG, "initUIKit");
+
+        if (IMKitUtils.isMainProcess(this)) {
+            ALog.d(Constant.PROJECT_TAG, TAG, "initUIKit:isMainProcess");
+//            //huawei push
+//            ActivityMgr.INST.init(this);
+//            //oppo push
+//            HeytapPushManager.init(this, true);
+//            try {
+//                //vivo push
+//                PushClient.getInstance(this).initialize();
+//            } catch (VivoPushException e) {
+//                e.printStackTrace();
+//            }
+            IMKitClient.toggleNotification(SettingRepo.isPushNotify());
+            IMKitClient.registerMixPushMessageHandler(new PushMessageHandler());
+        }
+    }
+
+    public static int getForegroundActCount() {
+        return foregroundActCount;
+    }
+
+    public void clearActivity(Activity exclude) {
+        for (int i = 0; i < activities.size(); i++) {
+            if (activities.get(i) != null && activities.get(i) != exclude) {
+                activities.get(i).finish();
+            }
+        }
+    }
+
+    public static void setColdStart(boolean value) {
+        coldStart = value;
+    }
+
+    private final List<Activity> activities = new ArrayList<>();
+
+    private void registerActivityLifeCycle() {
+        registerActivityLifecycleCallbacks(
+                new ActivityLifecycleCallbacks() {
+                    @Override
+                    public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
+                        if (TextUtils.isEmpty(IMKitClient.account())
+                                && !(activity instanceof MainActivity)
+                                && !coldStart) {
+                            activity.finish();
+                        } else {
+                            activities.add(activity);
+                        }
+                    }
+
+                    @Override
+                    public void onActivityStarted(Activity activity) {
+                        foregroundActCount++;
+                    }
+
+                    @Override
+                    public void onActivityResumed(Activity activity) {}
+
+                    @Override
+                    public void onActivityPaused(Activity activity) {}
+
+                    @Override
+                    public void onActivityStopped(Activity activity) {
+                        foregroundActCount--;
+                    }
+
+                    @Override
+                    public void onActivitySaveInstanceState(Activity activity, Bundle outState) {}
+
+                    @Override
+                    public void onActivityDestroyed(Activity activity) {
+                        if (activities.isEmpty()) {
+                            return;
+                        }
+                        activities.remove(activity);
+                    }
+                });
     }
 
     public OkHttpClient getOkHttpClient() {

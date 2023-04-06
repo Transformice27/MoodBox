@@ -9,11 +9,16 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import com.jaredrummler.android.colorpicker.ColorPickerDialogListener;
+
 import com.tomuli.R;
 import com.tomuli.databinding.ActivityFragmentBinding;
+import com.tomuli.fragments.FragmentDaily;
+import com.tomuli.fragments.FragmentFollowUser;
 import com.tomuli.fragments.FragmentLogin;
+import com.tomuli.fragments.FragmentPublish;
 import com.tomuli.fragments.FragmentRecmdLetter;
 import com.tomuli.helper.BackHandlerHelper;
+import com.tomuli.utils.Params;
 
 public class TemplateActivity extends BaseActivity<ActivityFragmentBinding> implements ColorPickerDialogListener {
 
@@ -35,6 +40,14 @@ public class TemplateActivity extends BaseActivity<ActivityFragmentBinding> impl
                     return new FragmentLogin();
                 case "推荐信封":
                     return FragmentRecmdLetter.newInstance("信封");
+                case "发布":
+                    return new FragmentPublish();
+                case "日历":
+                    return new FragmentDaily();
+                case "正在关注":
+                    return FragmentFollowUser.newInstance(
+                            getIntent().getIntExtra(Params.USER_ID, 0),
+                            Params.TYPE_PUBLIC, true);
                 default:
                     return new Fragment();
             }

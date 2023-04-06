@@ -29,11 +29,13 @@ import com.tomuli.database.MuteEntity;
 import com.tomuli.database.SearchEntity;
 import com.tomuli.fragments.FragmentLogin;
 import com.tomuli.http.ErrorCtrl;
+import com.tomuli.http.NullCtrl;
 import com.tomuli.http.Retro;
 import com.tomuli.interfaces.Back;
 import com.tomuli.models.LettersBean;
 import com.tomuli.models.NullResponse;
 import com.tomuli.models.TagsBean;
+import com.tomuli.models.TomuliJSONRresponse;
 import com.tomuli.models.UserModel;
 import com.tomuli.viewmodel.AppLevelViewModel;
 
@@ -113,15 +115,20 @@ public class MoodBoxOperate {
             Retro.getAppApi().postDislikeLetter(sUserModel.getAccess_token(), lettersBean.getId())
                     .subscribeOn(Schedulers.newThread())
                     .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(new ErrorCtrl<NullResponse>() {
+                    .subscribe(new NullCtrl<TomuliJSONRresponse>() {
                         @Override
-                        public void next(NullResponse nullResponse) {
-                            Intent intent = new Intent(Params.LIKED_LETTER);
-                            intent.putExtra(Params.ID, lettersBean.getId());
-                            intent.putExtra(Params.IS_LIKED, false);
-                            LocalBroadcastManager.getInstance(Shaft.getContext()).sendBroadcast(intent);
+                        public void success(TomuliJSONRresponse tomuliJSONRresponse) {
+                            if (tomuliJSONRresponse.getStatus() == 200) {
+                                Intent intent = new Intent(Params.LIKED_LETTER);
+                                intent.putExtra(Params.ID, lettersBean.getId());
+                                intent.putExtra(Params.IS_LIKED, false);
+                                LocalBroadcastManager.getInstance(Shaft.getContext()).sendBroadcast(intent);
 
-                            Common.showToast(StringUtils.getString(R.string.cancel_like_letter));
+                                Common.showToast(StringUtils.getString(R.string.cancel_like_letter));
+                            } else {
+                                Common.showToast(tomuliJSONRresponse.getMsg());
+                            }
+
                         }
                     });
         } else { //点赞收藏
@@ -129,20 +136,25 @@ public class MoodBoxOperate {
             Retro.getAppApi().postLikeLetter(sUserModel.getAccess_token(), lettersBean.getId())
                     .subscribeOn(Schedulers.newThread())
                     .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(new ErrorCtrl<NullResponse>() {
+                    .subscribe(new NullCtrl<TomuliJSONRresponse>() {
                         @Override
-                        public void next(NullResponse nullResponse) {
-                            Intent intent = new Intent(Params.LIKED_LETTER);
-                            intent.putExtra(Params.ID, lettersBean.getId());
-                            intent.putExtra(Params.IS_LIKED, true);
-                            LocalBroadcastManager.getInstance(Shaft.getContext()).sendBroadcast(intent);
+                        public void success(TomuliJSONRresponse tomuliJSONRresponse) {
+                            if (tomuliJSONRresponse.getStatus() == 200) {
+                                Intent intent = new Intent(Params.LIKED_LETTER);
+                                intent.putExtra(Params.ID, lettersBean.getId());
+                                intent.putExtra(Params.IS_LIKED, true);
+                                LocalBroadcastManager.getInstance(Shaft.getContext()).sendBroadcast(intent);
+                                Common.showToast(StringUtils.getString(R.string.like_letter_success));
+
+                            } else {
+                                Common.showToast(tomuliJSONRresponse.getMsg());
+                            }
 
 /*                            if (Params.TYPE_PUBLIC.equals(starType)) {
                                 Common.showToast(StringUtils.getString(R.string.like_novel_success_public));
                             } else {
                                 Common.showToast(StringUtils.getString(R.string.like_novel_success_private));
                             }*/
-                            Common.showToast(StringUtils.getString(R.string.like_letter_success));
                         }
                     });
 
@@ -165,27 +177,27 @@ public class MoodBoxOperate {
         MoodBoxOperate.insertIllustViewHistory(lettersBean);
     }
 
-    public static void postFollowUser(int userID, String followType) {
+    public static void postFollowUser(int userID) {
+        Common.showLog("进入方法1");
         Retro.getAppApi().postFollow(
-                        sUserModel.getAccess_token(), userID, followType)
+                sUserModel.getAccess_token(), userID)
                 .subscribeOn(Schedulers.newThread())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(new ErrorCtrl<NullResponse>() {
-
+                .subscribe(new NullCtrl<TomuliJSONRresponse>() {
                     @Override
-                    public void next(NullResponse nullResponse) {
-                        Intent intent = new Intent(Params.LIKED_USER);
-                        intent.putExtra(Params.ID, userID);
-                        intent.putExtra(Params.IS_LIKED, true);
-                        LocalBroadcastManager.getInstance(Shaft.getContext()).sendBroadcast(intent);
-
-                        if (followType.equals(Params.TYPE_PUBLIC)) {
-                            Shaft.appViewModel.updateFollowUserStatus(userID, AppLevelViewModel.FollowUserStatus.FOLLOWED_PUBLIC);
-                            Common.showToast(StringUtils.getString(R.string.like_success_public));
+                    public void success(TomuliJSONRresponse tomuliJSONRresponse) {
+                        if (tomuliJSONRresponse.getStatus() == 200) {
+                            Common.showToast("进入方法2");
+                            Intent intent = new Intent(Params.LIKED_USER);
+                            intent.putExtra(Params.ID, userID);
+                            intent.putExtra(Params.IS_LIKED, true);
+                            LocalBroadcastManager.getInstance(Shaft.getContext()).sendBroadcast(intent);
+                            Shaft.appViewModel.updateFollowUserStatus(userID, AppLevelViewModel.FollowUserStatus.FOLLOWED);
+                            Common.showToast(StringUtils.getString(R.string.like_success));
                         } else {
-                            Shaft.appViewModel.updateFollowUserStatus(userID, AppLevelViewModel.FollowUserStatus.FOLLOWED_PRIVATE);
-                            Common.showToast(StringUtils.getString(R.string.like_success_private));
+                            Common.showToast(tomuliJSONRresponse.getMsg());
                         }
+
                     }
                 });
     }
@@ -195,16 +207,21 @@ public class MoodBoxOperate {
                         sUserModel.getAccess_token(), userID)
                 .subscribeOn(Schedulers.newThread())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(new ErrorCtrl<NullResponse>() {
+                .subscribe(new NullCtrl<TomuliJSONRresponse>() {
                     @Override
-                    public void next(NullResponse nullResponse) {
-                        Intent intent = new Intent(Params.LIKED_USER);
-                        intent.putExtra(Params.ID, userID);
-                        intent.putExtra(Params.IS_LIKED, false);
-                        LocalBroadcastManager.getInstance(Shaft.getContext()).sendBroadcast(intent);
-                        Shaft.appViewModel.updateFollowUserStatus(userID, AppLevelViewModel.FollowUserStatus.NOT_FOLLOW);
+                    public void success(TomuliJSONRresponse tomuliJSONRresponse) {
+                        if (tomuliJSONRresponse.getStatus() == 200) {
+                            Intent intent = new Intent(Params.LIKED_USER);
+                            intent.putExtra(Params.ID, userID);
+                            intent.putExtra(Params.IS_LIKED, false);
+                            LocalBroadcastManager.getInstance(Shaft.getContext()).sendBroadcast(intent);
+                            Shaft.appViewModel.updateFollowUserStatus(userID, AppLevelViewModel.FollowUserStatus.NOT_FOLLOW);
 
-                        Common.showToast(StringUtils.getString(R.string.cancel_like));
+                            Common.showToast(StringUtils.getString(R.string.cancel_like));
+                        } else {
+                            Common.showToast(tomuliJSONRresponse.getMsg());
+                        }
+
                     }
                 });
     }

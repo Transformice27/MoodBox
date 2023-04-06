@@ -1,10 +1,12 @@
 package com.tomuli.http;
 
-import com.tomuli.model.ListArticle;
+import com.tomuli.model.ListFollows;
 import com.tomuli.model.ListLetter;
 import com.tomuli.model.ListIMoodBox;
 import com.tomuli.model.ListTrendingtag;
+import com.tomuli.model.ListUser;
 import com.tomuli.model.RecmdLetter;
+import com.tomuli.model.UserDailyInfo;
 import com.tomuli.models.NullResponse;
 import com.tomuli.models.TomuliJSONRresponse;
 import com.tomuli.models.UserDetailResponse;
@@ -15,6 +17,7 @@ import java.util.List;
 
 import io.reactivex.Observable;
 import okhttp3.MultipartBody;
+import retrofit2.http.Body;
 import retrofit2.http.Field;
 import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
@@ -30,6 +33,7 @@ public interface AppApi {
 //    String API_BASE_URL = "http://192.168.1.4:8080/";
 //    String API_BASE_URL = "http://192.168.2.33:8080/";
     String API_BASE_URL = "http://192.168.2.78:8080/";
+//    String API_BASE_URL = "http://192.168.1.4:8080/";
 
     @Multipart
     @POST("auth/login")
@@ -53,31 +57,30 @@ public interface AppApi {
     Observable<ListIMoodBox> getNextMoodBox(@Header("Authorization") String token,
                                             @Url String next_url);
 
-    @GET("/spotlight/articles")
-    Observable<ListArticle> getArticles(@Query("category") String category);
+    @GET("/spotlight/follows")
+    Observable<ListFollows> getFollows(@Header("Authorization") String token);
 
     @GET
-    Observable<ListArticle> getNextArticles(@Url String next_url);
+    Observable<ListFollows> getNextArticles(@Url String next_url);
 
     @FormUrlEncoded
-    @POST("v1/user/follow/add")
-    Observable<NullResponse> postFollow(@Header("Authorization") String token,
-                                        @Field("user_id") int user_id,
-                                        @Field("restrict") String followType);
+    @POST("/user/follow/add")
+    Observable<TomuliJSONRresponse> postFollow(@Header("Authorization") String token,
+                                        @Field("user_id") int user_id);
 
     @FormUrlEncoded
-    @POST("v1/user/follow/delete")
-    Observable<NullResponse> postUnFollow(@Header("Authorization") String token,
+    @POST("/user/follow/delete")
+    Observable<TomuliJSONRresponse> postUnFollow(@Header("Authorization") String token,
                                           @Field("user_id") int user_id);
 
     @FormUrlEncoded
     @POST("/letter/like")
-    Observable<NullResponse> postLikeLetter(@Header("Authorization") String token,
+    Observable<TomuliJSONRresponse> postLikeLetter(@Header("Authorization") String token,
                                             @Field("letter_id") int letter_id);
 
     @FormUrlEncoded
     @POST("letter/dislike")
-    Observable<NullResponse> postDislikeLetter(@Header("Authorization") String token,
+    Observable<TomuliJSONRresponse> postDislikeLetter(@Header("Authorization") String token,
                                                @Field("letter_id") int letter_id);
 
     /*@GET("v1/trending-tags/{type}?filter=for_android&include_translated_tag_results=true")
@@ -109,5 +112,15 @@ public interface AppApi {
     Observable<ListIMoodBox> getUserMoodBox(@Header("Authorization") String token,
                                             @Query("user_id") int user_id);
 
+    @POST("user/daily_sign")
+    Observable<TomuliJSONRresponse> postDailyInfo(@Header("Authorization") String token,
+                                                  @Body UserDailyInfo userDailyInfo);
 
+    @GET("user/following")
+    Observable<ListUser> getFollowUser(@Header("Authorization") String token,
+                                       @Query("user_id") int user_id);
+
+    @GET
+    Observable<ListUser> getNextUser(@Header("Authorization") String token,
+                                     @Url String next_url);
 }

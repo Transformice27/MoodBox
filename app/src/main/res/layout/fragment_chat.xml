@@ -65,6 +65,27 @@
                     android:id="@+id/conversation_view"
                     android:layout_height="match_parent"
                     android:layout_width="match_parent"/>
+
+                <LinearLayout android:id="@+id/conversation_empty_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_188_dp"
+                    android:layout_marginTop="@dimen/dimen_150_dp"
+                    android:visibility="gone"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="@dimen/dimen_118_dp"
+                        android:layout_height="@dimen/dimen_96_dp"
+                        android:layout_gravity="center_horizontal"
+                        android:src="@drawable/ic_empty"/>
+
+                    <TextView android:id="@+id/empty_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:text="@string/conversation_empty_tip"/>
+
+                </LinearLayout>
             </LinearLayout>
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>

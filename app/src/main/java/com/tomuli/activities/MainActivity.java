@@ -34,6 +34,7 @@ import com.netease.yunxin.kit.common.ui.widgets.TitleBarView;
 import com.netease.yunxin.kit.conversationkit.ui.ConversationKitClient;
 import com.netease.yunxin.kit.conversationkit.ui.ConversationUIConfig;
 import com.netease.yunxin.kit.conversationkit.ui.IConversationViewLayout;
+import com.netease.yunxin.kit.conversationkit.ui.page.ConversationFragment;
 import com.netease.yunxin.kit.conversationkit.ui.view.ConversationLayout;
 import com.qmuiteam.qmui.widget.dialog.QMUIDialog;
 import com.tbruyelle.rxpermissions3.RxPermissions;
@@ -80,25 +81,9 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
         username = baseBind.navView.getHeaderView(0).findViewById(R.id.user_name);
         user_email = baseBind.navView.getHeaderView(0).findViewById(R.id.user_email);
         initDrawerHeader();
-        Common.showLog("binding结束");
 
-/*        userHead.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Common.showUser(mContext, sUserModel);
-                baseBind.drawerLayout.closeDrawer(GravityCompat.START);
-            }
-        });*/
-        /*userHead.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View v) {
-                boolean filterEnable = Shaft.sSettings.isR18FilterTempEnable();
-                Shaft.sSettings.setR18FilterTempEnable(!filterEnable);
-                Common.showToast(filterEnable ? "ԅ(♡﹃♡ԅ)" : "X﹏X");
-                return true;
-            }
-        });*/
         baseBind.navigationView.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
+            Intent intent = null;
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 if (item.getItemId() == R.id.action_1) {
@@ -108,7 +93,9 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
                     baseBind.viewPager.setCurrentItem(1);
                     return true;
                 } else if (item.getItemId() == R.id.action_3) {
-                    baseBind.viewPager.setCurrentItem(2);
+                    intent = new Intent(mContext, TemplateActivity.class);
+                    intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "发布");
+                    startActivity(intent);
                     return true;
                 } else if (item.getItemId() == R.id.action_4) {
                     baseBind.viewPager.setCurrentItem(3);
@@ -158,12 +145,16 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
 
             @Override
             public void onPageSelected(int position) {
+                Intent intent = null;
+
                 if (position == 0) {
                     baseBind.navigationView.setSelectedItemId(R.id.action_1);
                 } else if (position == 1) {
                     baseBind.navigationView.setSelectedItemId(R.id.action_2);
                 } else if (position == 2) {
-                    baseBind.navigationView.setSelectedItemId(R.id.action_3);
+                    intent = new Intent(mContext, TemplateActivity.class);
+                    intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "发布");
+                    startActivity(intent);
                 } else if (position == 3) {
                     baseBind.navigationView.setSelectedItemId(R.id.action_4);
                 } else if (position == 4) {
@@ -193,10 +184,9 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
             baseFragments = new Fragment[]{
                     new FragmentLeft(),
                     new FragmentCenter(),
-                    new FragmentPublish(),
 //                    new FragmentRight(),
                     FragmentViewPager.newInstance(Params.VIEW_PAGER_R18),
-                    new FragmentChat(),
+                    new ConversationFragment(),
             };
         } else {
             baseBind.navigationView.inflateMenu(R.menu.main_activity0);
@@ -224,9 +214,10 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
                     new FragmentLeft(),
                     new FragmentCenter(),
 //                    new FragmentRight()
-                    new FragmentPublish(),
                     new FragmentChat(),
                     new FragmentChat(),
+//                    new ConversationFragment(),
+//                    new ConversationFragment(),
             };
         }
         baseBind.viewPager.setAdapter(new FragmentPagerAdapter(getSupportFragmentManager()) {

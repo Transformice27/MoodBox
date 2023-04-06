@@ -33,46 +33,18 @@
                     android:id="@+id/horizontal_linear_layout"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dimen_20_dp"
                     android:scrollbars="none">
 
                     <ImageView
-                        android:layout_width="15dp"
-                        android:layout_height="match_parent" />
-
-                    <com.tomuli.view.RoundImageView
                         android:id="@+id/upload_image"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="#EAEAEA"
-                        android:padding="1dp"
-                        android:src="@drawable/ic_add_black_new_128dp"
-                        app:radius="10dp"/>
-<!--
-                    <com.tomuli.view.RoundImageView
-                        android:id="@+id/upload_image2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="#EAEAEA"
-                        android:drawablePadding="2dp"
-                        android:padding="2dp"
-                        android:src="@drawable/ic_add_black_new_128dp"
-                        roundiv:radius="@dimen/dimen_48_dp"/>-->
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:padding="0.7dp"
+                        android:background="@drawable/ic_rect_gray"
+                        android:scaleType="center">
 
-<!--                    <ImageView
-                        android:id="@+id/update_image"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="2dp"
-                        android:padding="2dp"
-                        android:src="@drawable/ic_add_black_new_128dp"/>-->
-
-<!--                    <ImageView
-                        android:id="@+id/update_image2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="2dp"
-                        android:padding="2dp"
-                        android:src="@drawable/ic_add_black_new_128dp"/>-->
+                    </ImageView>
                 </LinearLayout>
             </HorizontalScrollView>
 
@@ -83,7 +55,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/linearLayout"
-            android:layout_marginTop="@dimen/dimen_10_dp"
+            android:layout_marginLeft="@dimen/dimen_10_dp"
+            android:layout_marginRight="@dimen/dimen_10_dp"
+            android:layout_marginTop="@dimen/dimen_20_dp"
             android:orientation="vertical">
 
             <EditText
@@ -94,6 +68,7 @@
                 android:layout_marginEnd="@dimen/two_dp"
                 android:background="@drawable/rounded_editview_gray"
                 android:gravity="left"
+                android:paddingLeft="@dimen/dimen_5_dp"
                 android:hint="填写标题会有更多赞哦~"
                 android:maxEms="20"
                 android:maxLength="20"
@@ -104,13 +79,32 @@
 
             <EditText
                 android:id="@+id/letter_content"
-                android:layout_marginTop="@dimen/dimen_10_dp"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dimen_150_dp"
-                android:hint="说说此刻的心情"
+                android:layout_marginTop="@dimen/dimen_10_dp"
+                android:background="@null"
                 android:gravity="left"
-                android:textSize="@dimen/twelve_dp"
-                android:background="@null"/>
+                android:hint="说说此刻的心情"
+                android:textColorHint="@color/text_gray"
+                android:paddingLeft="@dimen/dimen_15_dp"
+                android:paddingTop="@dimen/dimen_15_dp"
+                android:textColor="@color/black"
+                android:textSize="@dimen/twelve_dp" />
+
+            <Button
+                android:layout_width="@dimen/dimen_70_dp"
+                android:layout_height="@dimen/dimen_30_dp"
+                android:background="@drawable/ic_rect_circle_button"
+                android:layout_marginLeft="@dimen/dimen_10_dp"
+                android:layout_marginBottom="@dimen/dimen_5_dp"
+                android:text="#  话题"></Button>
+
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:background="@drawable/rounded_editview_gray"></EditText>
+
+
 
         </LinearLayout>
 

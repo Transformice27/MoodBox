@@ -15,17 +15,17 @@ public class UserFollowDetail {
         return getFollow_detail().isIs_followed();
     }
 
-    public boolean isPublicFollow(){
+/*    public boolean isPublicFollow(){
         return getFollow_detail().isIs_followed() && getFollow_detail().getRestrict().equals(Restrict.PUBLIC);
     }
 
     public boolean isPrivateFollow(){
         return getFollow_detail().isIs_followed() && getFollow_detail().getRestrict().equals(Restrict.PRIVATE);
-    }
+    }*/
 
     public static class FollowDetail{
         private boolean is_followed;
-        private String restrict;
+//        private String restrict;
 
         public boolean isIs_followed() {
             return is_followed;
@@ -35,17 +35,17 @@ public class UserFollowDetail {
             this.is_followed = is_followed;
         }
 
-        public String getRestrict() {
+/*        public String getRestrict() {
             return restrict;
         }
 
         public void setRestrict(String restrict) {
             this.restrict = restrict;
-        }
+        }*/
     }
 
-    private static class Restrict{
+/*    private static class Restrict{
         private static final String PUBLIC = "public";
         private static final String PRIVATE = "private";
-    }
+    }*/
 }

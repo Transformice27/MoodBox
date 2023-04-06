@@ -66,8 +66,8 @@ public class FragmentCenter extends SwipeFragment<FragmentNewCenterBinding> {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
-                intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "推荐小说");
-                intent.putExtra("hideStatusBar", false);
+                intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "日历");
+                intent.putExtra("hideStatusBar", true);
                 startActivity(intent);
             }
         });

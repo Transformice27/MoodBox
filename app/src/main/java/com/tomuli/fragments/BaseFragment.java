@@ -17,6 +17,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 
 import java.util.UUID;
+import java.util.concurrent.ExecutionException;
 
 
 public abstract class BaseFragment<Layout extends ViewDataBinding> extends Fragment {
@@ -130,7 +131,7 @@ public abstract class BaseFragment<Layout extends ViewDataBinding> extends Fragm
 
     }
 
-    protected void initView() {
+    protected void initView() throws ExecutionException, InterruptedException {
 
     }
 
