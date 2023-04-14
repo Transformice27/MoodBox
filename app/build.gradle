@@ -172,6 +172,7 @@ dependencies {
     implementation "com.netease.yunxin.kit.conversation:conversationkit-ui:9.4.0"
     // 聊天功能组件
     implementation "com.netease.yunxin.kit.chat:chatkit-ui:9.4.0"
+//    implementation "com.netease.nimlib:basesdk:9.9.3"
 
     // 图片选择库
     implementation 'com.ypx.yimagepicker:androidx:3.1.4'

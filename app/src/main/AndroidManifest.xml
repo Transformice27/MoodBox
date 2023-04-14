@@ -29,6 +29,7 @@
         android:theme="@style/AppTheme"
         android:hardwareAccelerated="true"
         android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute"
         tools:targetApi="31">
 
@@ -65,6 +66,15 @@
                     android:path="/"
                     android:scheme="https" />
             </intent-filter>
+        </activity>
+
+        <activity android:name=".activities.UserActivity" />
+
+        <activity
+            android:name=".activities.AutoChatBotActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden|adjustResize">
         </activity>
 
         <activity

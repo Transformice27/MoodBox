@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -20,6 +21,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -30,31 +32,32 @@ import androidx.viewpager.widget.ViewPager;
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
+import com.netease.nimlib.sdk.Observer;
+import com.netease.nimlib.sdk.StatusCode;
 import com.netease.yunxin.kit.common.ui.widgets.TitleBarView;
 import com.netease.yunxin.kit.conversationkit.ui.ConversationKitClient;
 import com.netease.yunxin.kit.conversationkit.ui.ConversationUIConfig;
 import com.netease.yunxin.kit.conversationkit.ui.IConversationViewLayout;
 import com.netease.yunxin.kit.conversationkit.ui.page.ConversationFragment;
 import com.netease.yunxin.kit.conversationkit.ui.view.ConversationLayout;
+import com.netease.yunxin.kit.corekit.im.IMKitClient;
+import com.netease.yunxin.kit.corekit.im.login.LoginCallback;
 import com.qmuiteam.qmui.widget.dialog.QMUIDialog;
 import com.tbruyelle.rxpermissions3.RxPermissions;
 import com.tomuli.R;
-import com.tomuli.core.Manager;
 import com.tomuli.databinding.ActivityCoverBinding;
 import com.tomuli.fragments.FragmentCenter;
 import com.tomuli.fragments.FragmentChat;
 import com.tomuli.fragments.FragmentLeft;
-import com.tomuli.fragments.FragmentPublish;
+import com.tomuli.fragments.FragmentLogin;
 import com.tomuli.fragments.FragmentViewPager;
 import com.tomuli.helper.DrawerLayoutHelper;
 import com.tomuli.helper.NavigationLocationHelper;
 import com.tomuli.utils.Common;
 import com.tomuli.utils.GlideUtil;
 import com.tomuli.utils.Params;
+import com.tomuli.utils.Preferences;
 import com.tomuli.view.DrawerLayoutViewPager;
-
-import java.io.File;
-
 /**
  * 主页
  */
@@ -75,6 +78,8 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
     @Override
     protected void initView() {
         Common.showLog("初始化View");
+//        NIMClient.getService(AuthServiceObserver.class).observeOnlineStatus(onlineStatusObserver,true);
+        IMKitClient.getAuthServiceObserver().observeOnlineStatus(onlineStatusObserver,true);
         baseBind.drawerLayout.setScrimColor(Color.TRANSPARENT);
         baseBind.navView.setNavigationItemSelectedListener(this);
         userHead = baseBind.navView.getHeaderView(0).findViewById(R.id.user_head);
@@ -257,7 +262,6 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
                         });
             }
         } else {
-            Common.showLog("进入登陆注册");
             Intent intent = new Intent(mContext, TemplateActivity.class);
             intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "登录注册");
             startActivity(intent);
@@ -340,6 +344,20 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
                 intent.putExtra(Params.TITLE, getString(R.string.string_444));
                 intent.putExtra(Params.PREFER_PRESERVE, true);
                 break;
+            case R.id.logout:
+                sUserModel.getUser().setIs_login(false);
+//                NIMClient.getService(AuthService.class).logout(); //注销
+                IMKitClient.logoutIM(new LoginCallback<Void>() {
+                    @Override
+                    public void onError(int i, @NonNull String s) {
+                        Common.showToast("注销失败，" + s);
+                    }
+
+                    @Override
+                    public void onSuccess(@Nullable Void unused) {
+                        Common.showToast("注销成功");
+                    }
+                });
             default:
                 break;
         }
@@ -447,6 +465,14 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
         super.finish();
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+//        NIMClient.getService(AuthServiceObserver.class).observeOnlineStatus(onlineStatusObserver,false);
+        IMKitClient.getAuthServiceObserver().observeOnlineStatus(onlineStatusObserver,false);
+
+    }
+
     private int getNavigationInitPosition() {
         int defaultPosition = 0;
         String settingValue = Shaft.sSettings.getNavigationInitPosition();
@@ -467,4 +493,69 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
         }
         return defaultPosition;
     }
+
+    /**
+     * 用户在线状态观察者
+     */
+    private Observer<StatusCode> onlineStatusObserver = new Observer<StatusCode>() {
+
+        @Override
+        public void onEvent(StatusCode statusCode) {
+            String userStatus = null;
+            switch (statusCode) {
+                case INVALID:
+                    userStatus = "未定义";
+                    break;
+                case UNLOGIN:
+                    userStatus = "未登录";
+                    break;
+                case LOGINED:
+                    userStatus = "成功登录";
+                    break;
+                case NET_BROKEN:
+                    userStatus = "网络连接已断开";
+                    break;
+                case CONNECTING:
+                    userStatus = "正在连接服务器";
+                    break;
+                case LOGINING:
+                    userStatus = "正在登录中";
+                    break;
+                case SYNCING:
+                    userStatus = "正在同步数据";
+                    break;
+                case KICKOUT:
+                    userStatus = "被其他端的登录踢掉";
+                    break;
+                case KICK_BY_OTHER_CLIENT:
+                    userStatus = "被同时在线的其他端主动踢掉";
+                    break;
+                case FORBIDDEN:
+                    userStatus = "被服务器禁止登录";
+                    break;
+                case VER_ERROR:
+                    userStatus = "客户端版本错误";
+                    break;
+                case PWD_ERROR:
+                    userStatus = "用户名或密码错误";
+                    break;
+                case NEED_RECONNECT:
+                    userStatus = "需要重连";
+                    break;
+                case NEED_CHANGE_LBS:
+                    userStatus = "需要更新LBS";
+                    break;
+                default:
+                    break;
+            }
+            // TODO: 2022/11/21
+            //判断当前状态是否要进行手动登录。
+            if (FragmentLogin.shouldJumpToLoginActivity()){
+                Intent intent = new Intent(mContext, TemplateActivity.class);
+                intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "登录注册");
+                startActivity(intent);
+                finish();
+            }
+        }
+    };
 }

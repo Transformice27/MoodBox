@@ -14,6 +14,7 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
@@ -468,7 +469,6 @@ public class FragmentLetter extends SwipeFragment<FragmentLetterBinding> {
         Shaft.appViewModel.getFollowUserLiveData(letter.getUser().getId()).observe(this, new Observer<Integer>() {
             @Override
             public void onChanged(Integer integer) {
-                Common.showLog("改变" + integer);
                 updateFollowUserUI(integer);
             }
         });

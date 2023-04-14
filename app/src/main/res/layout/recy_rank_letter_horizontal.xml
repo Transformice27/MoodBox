@@ -23,9 +23,10 @@
 
             <ImageView
                 android:layout_width="match_parent"
-                android:scaleType="centerCrop"
+                android:scaleType="centerInside"
                 android:foreground="@drawable/side_rank_horizon"
                 android:id="@+id/illust_image"
+                android:src="@drawable/testimage"
                 android:layout_height="match_parent">
 
             </ImageView>

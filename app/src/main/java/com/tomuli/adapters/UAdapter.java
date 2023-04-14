@@ -77,6 +77,7 @@ public class UAdapter extends BaseAdapter<UserPreviewsBean, RecyUserPreviewBindi
         bindView.baseBind.postLikeUser.setText(allItems.get(position).getUser().isIs_followed() ?
                 mContext.getString(R.string.post_unfollow) : mContext.getString(R.string.post_follow));
 
+
         if (mFullClickListener != null) {
             bindView.itemView.setOnClickListener(v ->
                     mFullClickListener.onItemClick(v, position, 0));
@@ -104,6 +105,7 @@ public class UAdapter extends BaseAdapter<UserPreviewsBean, RecyUserPreviewBindi
             @Override
             public void onItemClick(View v, int position, int viewType) {
                 if (viewType == 0) { //普通item
+                    Common.showLog("allItemUser:" + allItems.get(position).toString());
                     Common.showUser(mContext, allItems.get(position));
                 } else if (viewType == 1) { //关注按钮
                     if (allItems.get(position).getUser().isIs_followed()) {

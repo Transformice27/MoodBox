@@ -77,7 +77,7 @@ public class ProfileBean implements Serializable {
         return total_follow_users;
     }
 
-    public void setTotal_follow_users(int total_follow_users) {
+    public void x(int total_follow_users) {
         this.total_follow_users = total_follow_users;
     }
 

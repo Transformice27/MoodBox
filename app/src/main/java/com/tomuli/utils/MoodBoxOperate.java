@@ -178,7 +178,6 @@ public class MoodBoxOperate {
     }
 
     public static void postFollowUser(int userID) {
-        Common.showLog("进入方法1");
         Retro.getAppApi().postFollow(
                 sUserModel.getAccess_token(), userID)
                 .subscribeOn(Schedulers.newThread())
@@ -187,7 +186,6 @@ public class MoodBoxOperate {
                     @Override
                     public void success(TomuliJSONRresponse tomuliJSONRresponse) {
                         if (tomuliJSONRresponse.getStatus() == 200) {
-                            Common.showToast("进入方法2");
                             Intent intent = new Intent(Params.LIKED_USER);
                             intent.putExtra(Params.ID, userID);
                             intent.putExtra(Params.IS_LIKED, true);

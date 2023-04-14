@@ -90,9 +90,7 @@ public class FragmentRecmdLetter extends NetListFragment<FragmentBaseListBinding
                 if (bundle != null) {
                     int index = bundle.getInt(Params.INDEX);
                     ListLetter listLetter = (ListLetter) bundle.getSerializable(Params.CONTENT);
-                    System.out.println(bundle.getSerializable(Params.CONTENT));
                     if (listLetter != null){
-                        System.out.println(listLetter.getLetters());
                         if (!Common.isEmpty(listLetter.getList())) {
                             if (!isAdded()) {
                                 return;

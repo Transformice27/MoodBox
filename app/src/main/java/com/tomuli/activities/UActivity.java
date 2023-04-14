@@ -2,6 +2,7 @@ package com.tomuli.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import android.view.animation.AlphaAnimation;
@@ -13,6 +14,11 @@ import androidx.lifecycle.ViewModelProvider;
 import com.bumptech.glide.Glide;
 import com.github.ybq.android.spinkit.style.Wave;
 import com.google.android.material.appbar.AppBarLayout;
+import com.netease.nimlib.sdk.StatusCode;
+import com.netease.yunxin.kit.corekit.im.IMKitClient;
+import com.netease.yunxin.kit.corekit.im.model.UserInfo;
+import com.netease.yunxin.kit.corekit.im.utils.RouterConstant;
+import com.netease.yunxin.kit.corekit.route.XKitRouter;
 import com.tomuli.R;
 import com.tomuli.databinding.ActivityNewUserBinding;
 import com.tomuli.fragments.FragmentHolder;
@@ -105,6 +111,7 @@ public class UActivity extends BaseActivity<ActivityNewUserBinding> implements D
                     public void success(UserDetailResponse user) {
                         mUserViewModel.getUser().setValue(user);
                         Shaft.appViewModel.updateFollowUserStatus(userID, user.getUser().isIs_followed() ? AppLevelViewModel.FollowUserStatus.FOLLOWED : AppLevelViewModel.FollowUserStatus.NOT_FOLLOW);
+
                     }
 
                     @Override
@@ -124,7 +131,8 @@ public class UActivity extends BaseActivity<ActivityNewUserBinding> implements D
                             followStatus = AppLevelViewModel.FollowUserStatus.FOLLOWED_PUBLIC;
                         } else if (userFollowDetail.isPrivateFollow()) {
                             followStatus = AppLevelViewModel.FollowUserStatus.FOLLOWED_PRIVATE;
-                        } else*/ if (userFollowDetail.isFollow()) {
+                        } else*/
+                        if (userFollowDetail.isFollow()) {
                             followStatus = AppLevelViewModel.FollowUserStatus.FOLLOWED;
                         }
                         Shaft.appViewModel.updateFollowUserStatus(userID, followStatus);
@@ -148,6 +156,7 @@ public class UActivity extends BaseActivity<ActivityNewUserBinding> implements D
             baseBind.starUser.setVisibility(View.INVISIBLE);
         } else {
             baseBind.starUser.setVisibility(View.VISIBLE);
+            baseBind.chatMessage.setVisibility(View.VISIBLE);
 
             baseBind.starUser.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -160,6 +169,15 @@ public class UActivity extends BaseActivity<ActivityNewUserBinding> implements D
                         MoodBoxOperate.postFollowUser(data.getUser().getId());
                         data.getUser().setIs_followed(true);
                     }
+                }
+            });
+
+            baseBind.chatMessage.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    //跳转到单聊界面
+                    UserInfo userInfo = new UserInfo(String.valueOf(userID), data.getUser().getName(), data.getUser().getProfile_image_urls().getPx_16x16());
+                    XKitRouter.withKey(RouterConstant.PATH_CHAT_P2P_PAGE).withParam(RouterConstant.CHAT_KRY, userInfo).withContext(mContext).navigate();
                 }
             });
 /*            baseBind.starUser.setOnLongClickListener(v1 -> {

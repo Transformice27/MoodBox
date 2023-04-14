@@ -184,7 +184,7 @@
                         android:layout_marginBottom="@dimen/twenty_four_dp">
 
                         <EditText
-                            android:id="@+id/et_code_sign"
+                            android:id="@+id/et_code_sign_username"
                             android:layout_width="match_parent"
                             android:layout_height="40dp"
                             android:layout_marginStart="@dimen/twenty_four_dp"
@@ -200,6 +200,25 @@
                             android:textColor="#333333"
                             android:textColorHint="#b6bccc"
                             android:textSize="@dimen/sixteen_dp" />
+
+                        <EditText
+                            android:id="@+id/et_code_sign_password"
+                            android:layout_below="@id/et_code_sign_username"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginStart="@dimen/twenty_four_dp"
+                            android:layout_marginEnd="@dimen/twenty_four_dp"
+                            android:background="@drawable/rounded_editview"
+                            android:digits="0123456789"
+                            android:gravity="center"
+                            android:hint=""
+                            android:maxEms="18"
+                            android:inputType="number"
+                            android:maxLength="18"
+                            android:singleLine="true"
+                            android:textColor="#333333"
+                            android:textColorHint="#b6bccc"/>
                     </RelativeLayout>
 
                     <androidx.cardview.widget.CardView

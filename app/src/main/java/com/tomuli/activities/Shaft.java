@@ -10,36 +10,37 @@ import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.Gravity;
 import com.hjq.toast.ToastUtils;
 import com.billy.android.swipe.SmartSwipeBack;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.netease.nimlib.sdk.SDKOptions;
+import com.netease.nimlib.sdk.auth.LoginInfo;
+import com.netease.nimlib.sdk.util.NIMUtil;
 import com.netease.yunxin.kit.alog.ALog;
 import com.netease.yunxin.kit.corekit.im.IMKitClient;
 import com.netease.yunxin.kit.corekit.im.repo.SettingRepo;
 import com.netease.yunxin.kit.corekit.im.utils.IMKitUtils;
-import com.netease.yunxin.kit.corekit.im.utils.RouterConstant;
-import com.netease.yunxin.kit.corekit.route.XKitRouter;
 import com.scwang.smart.refresh.layout.SmartRefreshLayout;
 import com.scwang.smart.refresh.footer.ClassicsFooter;
 import com.scwang.smart.refresh.header.ClassicsHeader;
 import com.tencent.mmkv.MMKV;
 import com.tomuli.R;
 import com.tomuli.core.NimSDKOptionConfig;
-import com.tomuli.crash.AppCrashHandler;
 import com.tomuli.feature.ToastStyle;
-import com.tomuli.fragments.FragmentLogin;
 import com.tomuli.helper.ShortcutHelper;
 import com.tomuli.helper.ThemeHelper;
 import com.tomuli.models.UserModel;
 import com.tomuli.notification.NetWorkStateReceiver;
 import com.tomuli.push.PushMessageHandler;
+import com.tomuli.utils.Common;
 import com.tomuli.utils.Constant;
 import com.tomuli.utils.DataUtils;
 import com.tomuli.utils.DensityUtil;
 import com.tomuli.utils.Local;
+import com.tomuli.utils.Preferences;
 import com.tomuli.utils.Settings;
 import com.tomuli.viewmodel.AppLevelViewModel;
 
@@ -88,6 +89,7 @@ public class Shaft extends Application {
 
     @Override
     public void onCreate() {
+        Common.showLog("Shaft初始化");
         super.onCreate();
 
         //初始化context
@@ -147,14 +149,27 @@ public class Shaft extends Application {
 //        AppCrashHandler.getInstance().initCrashHandler(this);
 //        Thread.setDefaultUncaughtExceptionHandler(AppCrashHandler.getInstance());
 
-        initUIKit();
         // temp register for mine
 //        XKitRouter.registerRouter(RouterConstant.PATH_MINE_INFO_PAGE, MineInfoActivity.class);
+        Preferences.setContext(this);
+        LoginInfo loginInfo = null;
+        String account = Preferences.getUserAccount();
+        String token = Preferences.getUserToken();
+        if (!TextUtils.isEmpty(account)&&!TextUtils.isEmpty(token)){
+            //之前已经登录过，可以走自动登录。
+            sUserModel.getUser().setIs_login(true);
+            loginInfo = new LoginInfo(account,token);
+        }
+//        NIMClient.init(this,loginInfo,sdkOptions);
+        // 以下逻辑只在主进程初始化时执行
+        if (IMKitUtils.isMainProcess(this)) {
+            initUIKit(loginInfo);
+        }
     }
 
-    private void initUIKit() {
+    private void initUIKit(LoginInfo loginInfo) {
         SDKOptions options = NimSDKOptionConfig.getSDKOptions(this, DataUtils.readAppKey(this));
-        IMKitClient.init(this, null, options);
+        IMKitClient.init(this, loginInfo, options);
         ALog.d(Constant.PROJECT_TAG, TAG, "initUIKit");
 
         if (IMKitUtils.isMainProcess(this)) {

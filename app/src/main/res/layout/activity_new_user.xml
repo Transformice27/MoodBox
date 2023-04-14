@@ -186,12 +186,45 @@
                         android:paddingTop="@dimen/six_dp"
                         android:paddingBottom="@dimen/six_dp"
                         android:background="@drawable/follow_button_stroke_new"
-                        android:layout_marginEnd="@dimen/eight_dp"
+                        android:layout_marginEnd="@dimen/dimen_20_dp"
                         android:layout_gravity="end|center_vertical"
                         android:id="@+id/star_user"
                         android:layout_height="wrap_content">
 
                     </TextView>
+                    
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="invisible"
+                        android:paddingStart="@dimen/dimen_12_dp"
+                        android:paddingEnd="@dimen/dimen_12_dp"
+                        android:paddingTop="@dimen/dimen_6_dp"
+                        android:paddingBottom="@dimen/dimen_6_dp"
+                        android:src="@drawable/chat_message"
+                        android:background="@drawable/follow_button_stroke_new"
+                        android:layout_marginEnd="@dimen/dimen_8_dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:id="@+id/chat_message"></ImageView>
+
+<!--                    <TextView-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:text="@string/string_457"-->
+<!--                        android:visibility="invisible"-->
+<!--                        android:textSize="12sp"-->
+<!--                        android:textColor="@color/white"-->
+<!--                        android:paddingStart="@dimen/twelve_dp"-->
+<!--                        android:paddingEnd="@dimen/twelve_dp"-->
+<!--                        android:paddingTop="@dimen/six_dp"-->
+<!--                        android:paddingBottom="@dimen/six_dp"-->
+<!--                        android:drawableLeft="@drawable/chat"-->
+<!--                        android:background="@drawable/follow_button_stroke_new"-->
+<!--                        android:layout_marginEnd="@dimen/eight_dp"-->
+<!--                        android:layout_gravity="end|center_vertical"-->
+<!--                        android:id="@+id/chat_message"-->
+<!--                        android:layout_height="wrap_content">-->
+
+<!--                    </TextView>-->
 
                 </androidx.appcompat.widget.Toolbar>
 

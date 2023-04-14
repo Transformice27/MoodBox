@@ -17,6 +17,7 @@ import com.tomuli.fragments.FragmentFollowUser;
 import com.tomuli.fragments.FragmentLogin;
 import com.tomuli.fragments.FragmentPublish;
 import com.tomuli.fragments.FragmentRecmdLetter;
+import com.tomuli.fragments.FragmentRight;
 import com.tomuli.helper.BackHandlerHelper;
 import com.tomuli.utils.Params;
 
@@ -48,6 +49,8 @@ public class TemplateActivity extends BaseActivity<ActivityFragmentBinding> impl
                     return FragmentFollowUser.newInstance(
                             getIntent().getIntExtra(Params.USER_ID, 0),
                             Params.TYPE_PUBLIC, true);
+                case "动态":
+                    return new FragmentRight();
                 default:
                     return new Fragment();
             }

@@ -9,8 +9,12 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.netease.yunxin.kit.corekit.im.IMKitClient;
+import com.netease.yunxin.kit.corekit.im.model.UserInfo;
+import com.netease.yunxin.kit.corekit.im.utils.RouterConstant;
 import com.scwang.smart.refresh.layout.SmartRefreshLayout;
 import com.tomuli.R;
+import com.tomuli.activities.AutoChatBotActivity;
 import com.tomuli.activities.MainActivity;
 import com.tomuli.activities.TemplateActivity;
 import com.tomuli.databinding.FragmentNewCenterBinding;
@@ -76,15 +80,15 @@ public class FragmentCenter extends SwipeFragment<FragmentNewCenterBinding> {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
-                intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "画廊");
+                intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "动态");
                 startActivity(intent);
             }
         });
         baseBind.followNovels.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(mContext, TemplateActivity.class);
-                intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "关注者的小说");
+                Intent intent = new Intent(mContext, AutoChatBotActivity.class);
+                intent.putExtra(RouterConstant.CHAT_KRY, new UserInfo("chatbot_1", "chatbot_1", "https://img2.huashi6.com/images/resource/f4005480508/2023/04/11/03211_33112158817.jpg?imageMogr2/quality/75/interlace/1/thumbnail/x700/gravity/Center/crop/700x700/format/webp"));
                 startActivity(intent);
             }
         });

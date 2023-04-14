@@ -17,7 +17,6 @@ import com.tomuli.adapters.RedBookPresenter;
 import com.tomuli.databinding.FragmentPublishBinding;
 import com.tomuli.http.NullCtrl;
 import com.tomuli.http.Retro;
-import com.tomuli.models.NullResponse;
 import com.tomuli.models.TomuliJSONRresponse;
 import com.tomuli.models.UserModel;
 import com.tomuli.utils.Common;

@@ -27,7 +27,6 @@
             android:layout_height="wrap_content"
             android:background="?attr/colorPrimary"
             android:elevation="@dimen/four_dp"
-            app:navigationIcon="@drawable/ic_baseline_dns_24"
             app:titleTextColor="@color/white">
 
 

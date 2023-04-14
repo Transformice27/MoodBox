@@ -4,6 +4,7 @@ import com.tomuli.activities.Shaft;
 import com.tomuli.models.LettersBean;
 import com.tomuli.models.UserBean;
 import com.tomuli.models.UserPreviewsBean;
+import com.tomuli.utils.Common;
 import com.tomuli.viewmodel.AppLevelViewModel;
 
 import java.util.List;
@@ -22,6 +23,7 @@ public class AppLevelViewModelHelper {
                     int userId = LettersBean.getUser().getId();
                     int followUserStatus = getFollowUserStatus(LettersBean.getUser());
                     Shaft.appViewModel.updateFollowUserStatus(userId, followUserStatus);
+
                 }
             }
         }
@@ -33,5 +35,6 @@ public class AppLevelViewModelHelper {
 
     public static void updateFollowUserStatus(UserBean user, int method) {
         Shaft.appViewModel.updateFollowUserStatus(user.getId(), getFollowUserStatus(user), method);
+        Common.showLog("ceshidian4" + getFollowUserStatus(user));
     }
 }

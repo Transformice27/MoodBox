@@ -39,6 +39,10 @@ public interface AppApi {
     @POST("auth/login")
     Observable<UserModel> accountLogin(@Part List<MultipartBody.Part> parts);
 
+    @Multipart
+    @POST("auth/sign")
+    Observable<TomuliJSONRresponse> accountSign(@Part List<MultipartBody.Part> parts);
+
     @GET("/letter/recommended")
     Observable<RecmdLetter> getRecmdLetter(@Header("Authorization") String token);
 
@@ -72,6 +76,15 @@ public interface AppApi {
     @POST("/user/follow/delete")
     Observable<TomuliJSONRresponse> postUnFollow(@Header("Authorization") String token,
                                           @Field("user_id") int user_id);
+
+    /**
+     * 推荐用户
+     *
+     * @param token
+     * @return
+     */
+    @GET("/user/recommended")
+    Observable<ListUser> getRecmdUser(@Header("Authorization") String token);
 
     @FormUrlEncoded
     @POST("/letter/like")

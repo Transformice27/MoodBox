@@ -1,6 +1,7 @@
 package com.tomuli.adapters;
 
 import android.graphics.Bitmap;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,7 +20,9 @@ import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.load.model.GlideUrl;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.Target;
+
 import com.tomuli.R;
 import com.tomuli.activities.BaseActivity;
 import com.tomuli.activities.Shaft;
@@ -29,6 +32,8 @@ import com.tomuli.models.LettersBean;
 import com.tomuli.transform.LargeBitmapScaleTransformer;
 import com.tomuli.transform.UniformScaleTransformation;
 import com.tomuli.utils.Common;
+import com.tomuli.utils.DipPx;
+import com.tomuli.utils.GlideUtil;
 import com.tomuli.utils.MoodBoxOperate;
 import com.tomuli.utils.Params;
 
@@ -82,25 +87,31 @@ public class LetterAdapter extends AbstractLetterAdapter<ViewHolder<RecyLetterDe
                 float screenRatio = (float) imageSize / maxHeight;
                 //获取作品的宽高比率
                 float illustRatio = (float) allLetter.getWidth() / allLetter.getHeight();
+                Log.e("mytest", String.valueOf(illustRatio));
 
                 if (Math.abs(illustRatio - screenRatio) < 0.1f) {//如果宽高相近，直接CENTER_CROP 填充
+                    Log.e("mytest", "fenzhi1");
                     holder.baseBind.illust.setScaleType(ImageView.ScaleType.CENTER_CROP);
 
                     ViewGroup.LayoutParams params = holder.baseBind.illust.getLayoutParams();
                     params.width = imageSize;
                     params.height = maxHeight;
-                    Common.showLog("onBindViewHolder " + maxHeight);
                     holder.baseBind.illust.setLayoutParams(params);
                     loadLetter(holder, position, false);
                 } else {
+                    Log.e("mytest", "fenzhi2");
                     //如果宽高差的比较大，FIT_CENTER 填充
                     if (illustRatio < screenRatio) {
+                        Log.e("mytest", "fenzhi3");
                         holder.baseBind.illust.setScaleType(ImageView.ScaleType.CENTER_CROP);
                         loadLetter(holder, position, true);
                     } else {
+                        Log.e("mytest", "fenzhi4");
+
                         holder.baseBind.illust.setScaleType(ImageView.ScaleType.FIT_CENTER);
 
                         ViewGroup.LayoutParams params = holder.baseBind.illust.getLayoutParams();
+
                         params.width = imageSize;
                         params.height = maxHeight;
                         holder.baseBind.illust.setLayoutParams(params);
@@ -108,13 +119,19 @@ public class LetterAdapter extends AbstractLetterAdapter<ViewHolder<RecyLetterDe
                     }
                 }
             } else {
+                Log.e("mytest", "fenzhi5");
+
                 holder.baseBind.illust.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 loadLetter(holder, position, true);
             }
         } else {
+            Log.e("mytest", "fenzhi6");
+
             holder.baseBind.illust.setScaleType(ImageView.ScaleType.CENTER_CROP);
             loadLetter(holder, position, true);
         }
+//        Log.e("mytest", "changesize1 false");
+//        loadLetter(holder, position, false);
     }
 
     /**
@@ -138,29 +155,25 @@ public class LetterAdapter extends AbstractLetterAdapter<ViewHolder<RecyLetterDe
         } else {
             imageUrl = LetterDownload.getUrl(allLetter, position, Params.IMAGE_RESOLUTION_LARGE);
         }
-
+        Log.e("mytest", imageUrl);
         ProgressManager.getInstance().addResponseListener(imageUrl, new ProgressListener() {
             @Override
             public void onProgress(ProgressInfo progressInfo) {
                 holder.baseBind.progressLayout.donutProgress.setProgress(progressInfo.getPercent());
-                Common.showLog(progressInfo.getPercent());
                 if(progressInfo.isFinish()){
-                    Common.showLog("完成");
                     ProgressManager.getInstance().removeResponseListener(imageUrl,this);
                 }
             }
 
             @Override
             public void onError(long id, Exception e) {
-                Common.showLog("ProgressManager失败");
+                Log.e("mytest","ProgressManager失败");
             }
         });
-
         RequestManager requestManager = this.mFragment != null ? Glide.with(this.mFragment) : Glide.with(mContext);
-
         requestManager
                 .asBitmap()
-                .load(new GlideUrl(imageUrl))
+                .load(imageUrl)
                 .transform(new LargeBitmapScaleTransformer())
                 .transition(BitmapTransitionOptions.withCrossFade())
                 .listener(new RequestListener<Bitmap>() {

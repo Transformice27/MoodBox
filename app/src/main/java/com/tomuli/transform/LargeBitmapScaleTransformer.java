@@ -13,7 +13,7 @@ import java.security.MessageDigest;
 
 public class LargeBitmapScaleTransformer extends BitmapTransformation {
 
-    private static final String ID = "ceui.lisa.transformer.LargeBitmapScaleTransformer";
+    private static final String ID = "com.tomuli.transformer.LargeBitmapScaleTransformer";
     private static final byte[] ID_BYTES = ID.getBytes();
     private static final int MAX_BITMAP_SIZE = 100 * 1024 * 1024;
 
