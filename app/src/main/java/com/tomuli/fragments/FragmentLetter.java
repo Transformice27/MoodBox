@@ -205,7 +205,7 @@ public class FragmentLetter extends SwipeFragment<FragmentLetterBinding> {
             @Override
             public boolean onLongClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
-                intent.putExtra(Params.ILLUST_ID, letter.getId());
+                intent.putExtra(Params.LETTER_ID, letter.getId());
                 intent.putExtra(Params.DATA_TYPE, Params.TYPE_LETTER);
                 intent.putExtra(Params.TAG_NAMES, letter.getTagNames());
                 intent.putExtra(Params.LAST_CLASS, getClass().getSimpleName());
@@ -323,8 +323,8 @@ public class FragmentLetter extends SwipeFragment<FragmentLetterBinding> {
             public void onClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "相关作品");
-                intent.putExtra(Params.ILLUST_ID, letter.getId());
-                intent.putExtra(Params.ILLUST_TITLE, letter.getTitle());
+                intent.putExtra(Params.LETTER_ID, letter.getId());
+                intent.putExtra(Params.LETTER_TITLE, letter.getTitle());
                 startActivity(intent);
             }
         });
@@ -333,8 +333,8 @@ public class FragmentLetter extends SwipeFragment<FragmentLetterBinding> {
             public void onClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "相关评论");
-                intent.putExtra(Params.ILLUST_ID, letter.getId());
-                intent.putExtra(Params.ILLUST_TITLE, letter.getTitle());
+                intent.putExtra(Params.LETTER_ID, letter.getId());
+                intent.putExtra(Params.LETTER_TITLE, letter.getTitle());
                 startActivity(intent);
             }
         });

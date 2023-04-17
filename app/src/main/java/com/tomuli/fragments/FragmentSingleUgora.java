@@ -222,7 +222,7 @@ public class FragmentSingleUgora extends BaseFragment<FragmentUgoraBinding> {
                     .placeholder(baseBind.letterImage.getDrawable())
                     .into(baseBind.letterImage);
         } else {
-            boolean hasDownload = Shaft.getMMKV().decodeBool(Params.ILLUST_ID + "_" + letter.getId());
+            boolean hasDownload = Shaft.getMMKV().decodeBool(Params.LETTER_ID + "_" + letter.getId());
             File zipFile = LegacyFile.gifZipFile(mContext, letter);
             if (hasDownload && zipFile.exists() && zipFile.length() > 1024) {
                 baseBind.playGif.setVisibility(View.INVISIBLE);
@@ -235,7 +235,7 @@ public class FragmentSingleUgora extends BaseFragment<FragmentUgoraBinding> {
                     @Override
                     public void next(GifResponse gifResponse) {
                         baseBind.progress.setVisibility(View.INVISIBLE);
-                        Cache.get().saveModel(Params.ILLUST_ID + "_" + letter.getId(), gifResponse);
+                        Cache.get().saveModel(Params.LETTER_ID + "_" + letter.getId(), gifResponse);
                         Common.showToast("下载GIF文件");
                         DownloadItem downloadItem = IllustDownload.downloadGif(gifResponse, letter);
                         Manager.get().setCallback(downloadItem.getUuid(), new Callback<Progress>() {
@@ -365,8 +365,8 @@ public class FragmentSingleUgora extends BaseFragment<FragmentUgoraBinding> {
             public void onClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "相关作品");
-                intent.putExtra(Params.ILLUST_ID, letter.getId());
-                intent.putExtra(Params.ILLUST_TITLE, letter.getTitle());
+                intent.putExtra(Params.LETTER_ID, letter.getId());
+                intent.putExtra(Params.LETTER_TITLE, letter.getTitle());
                 startActivity(intent);
             }
         });
@@ -375,8 +375,8 @@ public class FragmentSingleUgora extends BaseFragment<FragmentUgoraBinding> {
             public void onClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "相关评论");
-                intent.putExtra(Params.ILLUST_ID, letter.getId());
-                intent.putExtra(Params.ILLUST_TITLE, letter.getTitle());
+                intent.putExtra(Params.LETTER_ID, letter.getId());
+                intent.putExtra(Params.LETTER_TITLE, letter.getTitle());
                 startActivity(intent);
             }
         });
@@ -409,7 +409,7 @@ public class FragmentSingleUgora extends BaseFragment<FragmentUgoraBinding> {
             @Override
             public boolean onLongClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
-                intent.putExtra(Params.ILLUST_ID, letter.getId());
+                intent.putExtra(Params.LETTER_ID, letter.getId());
                 intent.putExtra(Params.DATA_TYPE, Params.TYPE_LETTER);
                 intent.putExtra(Params.TAG_NAMES, letter.getTagNames());
                 intent.putExtra(Params.LAST_CLASS, getClass().getSimpleName());

@@ -40,10 +40,10 @@
     <string name="go_to_login">我要登录</string>
     <string name="now_sign">注册</string>
     <string name="next_step">下一步</string>
-    <string name="type_modle_1">模块1</string>
-    <string name="type_modle_2">模块2</string>
-    <string name="type_modle_3">模块3</string>
-    <string name="type_modle_4">模块4</string>
+    <string name="type_modle_1">心情日历</string>
+    <string name="type_modle_2">日签</string>
+    <string name="type_modle_3">动态</string>
+    <string name="type_modle_4">小心</string>
 
 
     <string name="website_users">users</string>
@@ -511,7 +511,7 @@
     <string name="string_316">全部收藏</string>
     <string name="string_317">全部取消收藏</string>
     <string name="string_318">我的</string>
-    <string name="string_319">我的插画收藏</string>
+    <string name="string_319">我的信封收藏</string>
     <string name="string_320">我的小说收藏</string>
     <string name="string_321">我的关注</string>
     <string name="string_322">我的粉丝</string>
@@ -642,7 +642,7 @@
     <string name="string_441">R-18</string>
     <string name="string_442">固定</string>
     <string name="string_443">解除固定</string>
-    <string name="string_444">投稿</string>
+    <string name="string_444">发布</string>
     <string name="string_445">禁用</string>
     <string name="string_446">画师昵称</string>
     <string name="string_447">画师ID</string>

@@ -281,11 +281,6 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
 
         Intent intent = null;
         switch (id) {
-            case R.id.nav_gallery:
-                intent = new Intent(mContext, TemplateActivity.class);
-                intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "下载管理");
-                intent.putExtra("hideStatusBar", false);
-                break;
             case R.id.nav_slideshow:
                 intent = new Intent(mContext, TemplateActivity.class);
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "浏览记录");
@@ -302,9 +297,6 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
                 intent = new Intent(mContext, UActivity.class);
                 intent.putExtra(Params.USER_ID, sUserModel.getUser().getId());
                 break;
-            case R.id.nav_reverse:
-                selectPhoto();
-                break;
             case R.id.nav_new_work:
                 intent = new Intent(mContext, TemplateActivity.class);
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "最新作品");
@@ -314,10 +306,6 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
                 intent = new Intent(mContext, TemplateActivity.class);
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "标签屏蔽记录");
                 break;
-            case R.id.nav_feature:
-                intent = new Intent(mContext, TemplateActivity.class);
-                intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "精华列");
-                break;
             case R.id.nav_fans:
                 intent = new Intent(mContext, TemplateActivity.class);
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "粉丝");
@@ -325,11 +313,6 @@ public class MainActivity extends BaseActivity<ActivityCoverBinding>
             case R.id.illust_star:
                 intent = new Intent(mContext, TemplateActivity.class);
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "我的插画收藏");
-                intent.putExtra("hideStatusBar", false);
-                break;
-            case R.id.novel_star:
-                intent = new Intent(mContext, TemplateActivity.class);
-                intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "我的小说收藏");
                 intent.putExtra("hideStatusBar", false);
                 break;
             case R.id.follow_user:

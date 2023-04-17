@@ -127,6 +127,19 @@ public class Common {
         return dateFormat.format(sourceDate);
     }
 
+    /**
+     * 根据ISO8601格式的时间字符串获取年月日时分秒格式的字符串
+     */
+    public static String getLocalYYYYMMDDHHMMSSString(String source) {
+        try {
+            return ZonedDateTime.parse(source).withZoneSameInstant(ZoneId.systemDefault())
+                    .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return source;
+        }
+    }
+
     /*public static void createDialog(Context context){
         QMUIDialog qmuiDialog = new QMUIDialog.MessageDialogBuilder(context)
                 .setTitle(context.getString(R.string.string_188))

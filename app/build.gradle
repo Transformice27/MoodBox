@@ -183,6 +183,12 @@ dependencies {
     //小工就包 hutool
     implementation 'cn.hutool:hutool-all:5.8.16'
 
+    // 日历
+    implementation 'com.haibin:calendarview:3.7.1'
+
+    // 轮播图
+    implementation 'io.github.youth5201314:banner:2.2.2'
+
 //    implementation 'com.github.FlyJingFish:HollowTextView:1.0.5'
     implementation project(path: ':models')
     implementation project(path: ':progressmanager')

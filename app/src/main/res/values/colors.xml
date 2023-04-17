@@ -10,7 +10,7 @@
     <color name="color_common">#E45242</color>
     <color name="color_focused">@color/color_common</color>
 
-
+    <color name="colorPrimary">#ffffff</color>
     <color name="colorAccent">#CDDC39</color>
     <color name="yellow_700">#FFEB36</color>
     <color name="light_new_primary_color">#eceff1</color>

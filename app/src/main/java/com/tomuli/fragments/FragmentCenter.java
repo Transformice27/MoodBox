@@ -15,6 +15,7 @@ import com.netease.yunxin.kit.corekit.im.utils.RouterConstant;
 import com.scwang.smart.refresh.layout.SmartRefreshLayout;
 import com.tomuli.R;
 import com.tomuli.activities.AutoChatBotActivity;
+import com.tomuli.activities.FullActivity;
 import com.tomuli.activities.MainActivity;
 import com.tomuli.activities.TemplateActivity;
 import com.tomuli.databinding.FragmentNewCenterBinding;
@@ -53,20 +54,18 @@ public class FragmentCenter extends SwipeFragment<FragmentNewCenterBinding> {
             }
         });
 
-        baseBind.manga.setClipToOutline(true);
-        baseBind.novel.setClipToOutline(true);
-        baseBind.walkThrough.setClipToOutline(true);
-        baseBind.followNovels.setClipToOutline(true);
+        baseBind.moodCalendar.setClipToOutline(true);
+        baseBind.dailyMoodSign.setClipToOutline(true);
+        baseBind.dynamic.setClipToOutline(true);
+        baseBind.missHeart.setClipToOutline(true);
 
-        baseBind.manga.setOnClickListener(new View.OnClickListener() {
+        baseBind.moodCalendar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(mContext, TemplateActivity.class);
-                intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "推荐漫画");
-                startActivity(intent);
+                FullActivity.show(mContext);
             }
         });
-        baseBind.novel.setOnClickListener(new View.OnClickListener() {
+        baseBind.dailyMoodSign.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
@@ -76,7 +75,7 @@ public class FragmentCenter extends SwipeFragment<FragmentNewCenterBinding> {
             }
         });
 
-        baseBind.walkThrough.setOnClickListener(new View.OnClickListener() {
+        baseBind.dynamic.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
@@ -84,7 +83,7 @@ public class FragmentCenter extends SwipeFragment<FragmentNewCenterBinding> {
                 startActivity(intent);
             }
         });
-        baseBind.followNovels.setOnClickListener(new View.OnClickListener() {
+        baseBind.missHeart.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(mContext, AutoChatBotActivity.class);

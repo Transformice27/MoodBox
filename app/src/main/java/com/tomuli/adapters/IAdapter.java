@@ -95,7 +95,7 @@ public class IAdapter extends BaseAdapter<LettersBean, RecyLetterStaggerBinding>
             @Override
             public boolean onLongClick(View v) {
                 Intent intent = new Intent(mContext, TemplateActivity.class);
-                intent.putExtra(Params.ILLUST_ID, target.getId());
+                intent.putExtra(Params.LETTER_ID, target.getId());
                 intent.putExtra(Params.DATA_TYPE, Params.TYPE_LETTER);
                 intent.putExtra(Params.TAG_NAMES, target.getTagNames());
                 intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "按标签收藏");
@@ -178,7 +178,7 @@ public class IAdapter extends BaseAdapter<LettersBean, RecyLetterStaggerBinding>
         setOnItemLongClickListener(new OnItemLongClickListener() {
             @Override
             public void onItemLongClick(View v, int position, int viewType) {
-                LettersBean illust = allItems.get(position);
+                LettersBean letter = allItems.get(position);
                 View popView = View.inflate(mContext, R.layout.pop_window_2, null);
 
                 QMUIPopup mNormalPopup = QMUIPopups.popup(mContext)
@@ -202,7 +202,7 @@ public class IAdapter extends BaseAdapter<LettersBean, RecyLetterStaggerBinding>
                 popView.findViewById(R.id.mute_setting).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        MuteDialog muteDialog = MuteDialog.newInstance(illust);
+                        MuteDialog muteDialog = MuteDialog.newInstance(letter);
                         muteDialog.show(((FragmentActivity) mContext).getSupportFragmentManager(), "MuteDialog");
                         mNormalPopup.dismiss();
                     }
@@ -212,8 +212,8 @@ public class IAdapter extends BaseAdapter<LettersBean, RecyLetterStaggerBinding>
                     public void onClick(View v) {
                         Intent intent = new Intent(mContext, TemplateActivity.class);
                         intent.putExtra(TemplateActivity.EXTRA_FRAGMENT, "相关评论");
-                        intent.putExtra(Params.ILLUST_ID, illust.getId());
-                        intent.putExtra(Params.ILLUST_TITLE, illust.getTitle());
+                        intent.putExtra(Params.LETTER_ID, letter.getId());
+                        intent.putExtra(Params.LETTER_TITLE, letter.getTitle());
                         mContext.startActivity(intent);
                         mNormalPopup.dismiss();
                     }

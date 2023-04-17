@@ -12,6 +12,7 @@ import com.jaredrummler.android.colorpicker.ColorPickerDialogListener;
 
 import com.tomuli.R;
 import com.tomuli.databinding.ActivityFragmentBinding;
+import com.tomuli.fragments.FragmentComment;
 import com.tomuli.fragments.FragmentDaily;
 import com.tomuli.fragments.FragmentFollowUser;
 import com.tomuli.fragments.FragmentLogin;
@@ -51,6 +52,11 @@ public class TemplateActivity extends BaseActivity<ActivityFragmentBinding> impl
                             Params.TYPE_PUBLIC, true);
                 case "动态":
                     return new FragmentRight();
+                case "相关评论": {
+                    String title = intent.getStringExtra(Params.LETTER_TITLE);
+                    int workId = intent.getIntExtra(Params.LETTER_ID, 0);
+                    return FragmentComment.newIllustInstance(workId, title);
+                }
                 default:
                     return new Fragment();
             }

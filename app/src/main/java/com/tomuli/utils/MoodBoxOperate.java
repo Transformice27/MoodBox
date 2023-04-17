@@ -83,7 +83,7 @@ public class MoodBoxOperate {
 
     public static void muteLetter(LettersBean letter) {
         MuteEntity muteEntity = new MuteEntity();
-        muteEntity.setType(Params.MUTE_ILLUST);
+        muteEntity.setType(Params.MUTE_LETTER);
         muteEntity.setId(letter.getId());
         muteEntity.setTagJson(Shaft.sGson.toJson(letter));
         muteEntity.setSearchTime(System.currentTimeMillis());

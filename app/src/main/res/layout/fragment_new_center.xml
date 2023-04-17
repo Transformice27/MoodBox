@@ -89,7 +89,7 @@
                                 android:layout_marginBottom="@dimen/six_dp">
 
                                 <ImageView
-                                    android:id="@+id/manga"
+                                    android:id="@+id/mood_calendar"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:scaleType="centerCrop"
@@ -123,7 +123,7 @@
                                 android:layout_marginBottom="@dimen/six_dp">
 
                                 <ImageView
-                                    android:id="@+id/novel"
+                                    android:id="@+id/daily_mood_sign"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:background="@drawable/shape_round_outline"
@@ -162,7 +162,7 @@
                                 android:layout_marginBottom="@dimen/twelve_dp">
 
                                 <ImageView
-                                    android:id="@+id/walk_through"
+                                    android:id="@+id/dynamic"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:scaleType="centerCrop"
@@ -200,7 +200,7 @@
                                 android:layout_marginBottom="@dimen/twelve_dp">
 
                                 <ImageView
-                                    android:id="@+id/follow_novels"
+                                    android:id="@+id/miss_heart"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:scaleType="centerCrop"

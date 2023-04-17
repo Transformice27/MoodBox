@@ -4,9 +4,9 @@ public class Params {
 
     public static final String ID            = "simple id";
     public static final String USER_ID       = "user id";
-    public static final String ILLUST_ID     = "illust id";
+    public static final String LETTER_ID     = "letter id";
     public static final String NOVEL_ID      = "novel id";
-    public static final String ILLUST_TITLE  = "illust title";
+    public static final String LETTER_TITLE  = "letter title";
     public static final String DATA_TYPE     = "data type";
     public static final String INDEX         = "index";
     public static final String CONTENT       = "content";
@@ -53,7 +53,7 @@ public class Params {
     public static final String VIEW_PAGER_MUTED  = "muted history viewpager";
     public static final String VIEW_PAGER_R18  = "r18 viewpager";
 
-    public static final String FILTER_ILLUST        = "ceui.lisa.fragments.NetListFragment FILTER_ILLUST";
+    public static final String FILTER_LETTER        = "ceui.lisa.fragments.NetListFragment FILTER_LETTER";
     public static final String FILTER_NOVEL        = "ceui.lisa.fragments.NetListFragment FILTER_NOVEL";
     public static final String LIKED_LETTER        = "com.tomuli.fragments.NetListFragment LIKED_LETTER";
     public static final String PLAY_GIF        = "ceui.lisa.fragments.FragmentSingleUgora PLAY_GIF";
@@ -78,7 +78,7 @@ public class Params {
     public static final int    DOWNLOAD_SUCCESS = -87;
 
     public static final int    MUTE_TAG = 0;
-    public static final int    MUTE_ILLUST = 1;
+    public static final int    MUTE_LETTER = 1;
     public static final int    MUTE_NOVEL = 2;
     public static final int    MUTE_USER = 3;
 
@@ -112,7 +112,7 @@ public class Params {
     public static final String MMKV_KEY_ISSHOWTIPS_SEARCHSORT = "tips searchsort";
 
     public static final int REQUEST_CODE_CHOOSE = 10086;
-    public static final String EXAMPLE_ILLUST = "{\n" +
+    public static final String EXAMPLE_LETTER = "{\n" +
             "    \"caption\":\"\",\n" +
             "    \"create_date\":\"2020-07-07T00:30:02+09:00\",\n" +
             "    \"gifDelay\":0,\n" +
@@ -187,7 +187,7 @@ public class Params {
             "    ],\n" +
             "    \"total_bookmarks\":14306,\n" +
             "    \"total_view\":47802,\n" +
-            "    \"type\":\"illust\",\n" +
+            "    \"type\":\"letter\",\n" +
             "    \"user\":{\n" +
             "        \"account\":\"sinsihukunokonaka\",\n" +
             "        \"id\":1122006,\n" +

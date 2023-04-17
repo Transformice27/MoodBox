@@ -1,5 +1,6 @@
 package com.tomuli.http;
 
+import com.tomuli.model.ListComment;
 import com.tomuli.model.ListFollows;
 import com.tomuli.model.ListLetter;
 import com.tomuli.model.ListIMoodBox;
@@ -7,6 +8,7 @@ import com.tomuli.model.ListTrendingtag;
 import com.tomuli.model.ListUser;
 import com.tomuli.model.RecmdLetter;
 import com.tomuli.model.UserDailyInfo;
+import com.tomuli.models.CommentHolder;
 import com.tomuli.models.NullResponse;
 import com.tomuli.models.TomuliJSONRresponse;
 import com.tomuli.models.UserDetailResponse;
@@ -129,6 +131,12 @@ public interface AppApi {
     Observable<TomuliJSONRresponse> postDailyInfo(@Header("Authorization") String token,
                                                   @Body UserDailyInfo userDailyInfo);
 
+    @GET("user/daily_sign_info")
+    Observable<TomuliJSONRresponse> getDailySignInfo(@Header("Authorization") String token,
+                                                     @Query("user_id") int user_id,
+                                                     @Query("year") int year,
+                                                     @Query("month") int month);
+
     @GET("user/following")
     Observable<ListUser> getFollowUser(@Header("Authorization") String token,
                                        @Query("user_id") int user_id);
@@ -136,4 +144,25 @@ public interface AppApi {
     @GET
     Observable<ListUser> getNextUser(@Header("Authorization") String token,
                                      @Url String next_url);
+
+    @GET("/letter/comments")
+    Observable<ListComment> getLetterComment(@Header("Authorization") String token,
+                                             @Query("letter_id") int letter_id);
+
+    @GET
+    Observable<ListComment> getNextComment(@Header("Authorization") String token,
+                                           @Url String nextUrl);
+
+    @FormUrlEncoded
+    @POST("/letter/comments/add")
+    Observable<CommentHolder> postLetterComment(@Header("Authorization") String token,
+                                                @Field("letter_id") int letter_id,
+                                                @Field("comment") String comment);
+
+    @FormUrlEncoded
+    @POST("/letter/comments/reply")
+    Observable<CommentHolder> postLetterComment(@Header("Authorization") String token,
+                                                @Field("letter_id") int letter_id,
+                                                @Field("comment") String comment,
+                                                @Field("parent_comment_id") int parent_comment_id);
 }
